@@ -1,0 +1,11 @@
+{
+  "name": "parity",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "open-bot-avatar": "workspace:^"
+  }
+}

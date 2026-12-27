@@ -1,3 +1,7 @@
 packages:
   - packages/*
   - apps/*
+  - tools/*
+# The React Native package's peers (React Native, Skia) are hundreds of megabytes that nothing here
+# needs: its example, which is not part of the workspace, installs and type-checks them.
+autoInstallPeers: false

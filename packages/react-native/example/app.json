@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Bot Avatar",
+    "slug": "bot-avatar-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "casa.kitze.bot-avatar-expo" },
+    "android": { "package": "casa.kitze.botavatarexpo" },
+    "web": { "favicon": "./assets/favicon.png" },
+    "experiments": { "tsconfigPaths": false }
+  }
+}

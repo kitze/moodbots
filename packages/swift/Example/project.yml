@@ -1,0 +1,22 @@
+name: BotAvatarExample
+options:
+  bundleIdPrefix: casa.kitze
+  createIntermediateGroups: true
+packages:
+  BotAvatarKit:
+    path: ../../..
+targets:
+  BotAvatarExample:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    deploymentTarget: { iOS: "16.0", macOS: "14.0" }
+    sources: [Sources]
+    dependencies:
+      - package: BotAvatarKit
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: casa.kitze.bot-avatar-example
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_CFBundleDisplayName: Bot Avatar
+      CODE_SIGN_IDENTITY: "-"
+      SWIFT_VERSION: "5.0"

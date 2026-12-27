@@ -5,3 +5,7 @@ dist
 *.tsbuildinfo
 avatar-sheet.html
 *.tgz
+.build
+.swiftpm
+DerivedData
+*.xcodeproj

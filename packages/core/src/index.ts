@@ -2,6 +2,8 @@ export type { AvatarDefinition, AvatarEyes, AvatarMood, AvatarMotion, AvatarCore
 export { validateAvatar } from './validate.ts';
 export {
   avatarFrame,
+  liveFrame,
+  ribbonPointsOf,
   renderAvatarSvg,
   renderAvatarScene,
   sceneFrame,

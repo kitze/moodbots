@@ -1,0 +1,27 @@
+{
+  "name": "@bot-avatar/react-native",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Live bot avatars for React Native and Expo, drawn with Skia by the same engine as on the web.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "open-bot-avatar": "workspace:^"
+  },
+  "peerDependencies": {
+    "@shopify/react-native-skia": ">=2.0.0",
+    "react": ">=19.0.0",
+    "react-native": ">=0.78.0"
+  }
+}
