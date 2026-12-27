@@ -1,6 +1,85 @@
-<p><img src="assets/banner.png" width="100%" alt="Moodbots: colorful object avatars with eyes, a row of flat ones over two rows of fluffy ones, such as a ghost, a controller, a sprout, a cat and a mug"></p>
+<p><img src="assets/banner.png" width="100%" alt="Moodbots: 123 living avatars, 64 expressions, and 7 finishes (Flat, Fluffy, Glass, Pixel, Clay, Chrome, Holo) for Web, React Native, and Swift"></p>
 
-Living avatars for bots and agents: 123 shapes, 64 states, and every change between states shape shifts.
+Living avatars for bots and agents: **123 shapes**, **64 states**, **7 finishes** (Flat, Fluffy, Glass, Pixel, Clay, Chrome, Holo), and smooth gooey shape-shifting between every state.
+
+<p>
+  <a href="https://www.kitze.io/p/moodbots"><strong>Live Playground</strong></a> ·
+  <a href="https://www.kitze.io/sponsors?ref=kitze%2Fmoodbots"><strong>Sponsor Kitze</strong></a> ·
+  <a href="https://github.com/kitze/moodbots"><strong>GitHub</strong></a>
+</p>
+
+<!-- kitze-sponsors:start -->
+<h3>Sponsors</h3>
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://postiz.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/50b4a915f9c47b5328b97281/b08730d86b240100fd72d42b828923856d14d82d50eb5698b99cf8e2ca125288.webp" width="40" alt="Postiz logo"></a><br>
+      <strong><a href="https://postiz.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">Postiz</a></strong><br>
+      Agentic social scheduler for GIFs!
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://screenshotone.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://screenshotone.com/logo.png" width="40" alt="ScreenshotOne logo"></a><br>
+      <strong><a href="https://screenshotone.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">ScreenshotOne</a></strong><br>
+      The best screenshot API for developers and agents
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://www.ether.fi/ai-connector?ref=kitze%2Fmoodbots&amp;utm_campaign=ai_connector&amp;utm_content=sponsor_slot&amp;utm_medium=sponsorship&amp;utm_source=kitze"><img src="https://media.gifs.so/sponsors/kitze-io/etherfi.png" width="40" alt="ether.fi logo"></a><br>
+      <strong><a href="https://www.ether.fi/ai-connector?ref=kitze%2Fmoodbots&amp;utm_campaign=ai_connector&amp;utm_content=sponsor_slot&amp;utm_medium=sponsorship&amp;utm_source=kitze">ether.fi</a></strong><br>
+      a neobank with a built in ai-connector, build your own frontend to your finance with claude, chatgpt or your LLM of choice! Feedback always welcome!
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://openprose.ai?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/openprose.png" width="40" alt="OpenProse logo"></a><br>
+      <strong><a href="https://openprose.ai?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">OpenProse</a></strong><br>
+      Reliable, event-driven multiagent workflows - in Markdown.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://opentweet.io?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/opentweet.png" width="40" alt="OpenTweet logo"></a><br>
+      <strong><a href="https://opentweet.io?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">OpenTweet</a></strong><br>
+      Agentic X (Twitter) autopilot.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://appsumo.com/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/appsumo.png" width="40" alt="AppSumo logo"></a><br>
+      <strong><a href="https://appsumo.com/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">AppSumo</a></strong><br>
+      1M+ entrepreneurs use AppSumo to find the best deals on software for their business. One-time payments, lifetime access.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://www.strix.ai/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/strix.png" width="40" alt="Strix logo"></a><br>
+      <strong><a href="https://www.strix.ai/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">Strix</a></strong><br>
+      Hack yourself before the bad guys do. Open source (70k+ stars on Github)
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://file.cafe/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://file.cafe/brand/icon-512.png" width="40" alt="file.cafe logo"></a><br>
+      <strong><a href="https://file.cafe/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">file.cafe</a></strong><br>
+      Free, instant file sharing.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://linkdr.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/linkdr.png" width="40" alt="LinkDR logo"></a><br>
+      <strong><a href="https://linkdr.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">LinkDR</a></strong><br>
+      Link building that works: real backlinks from hundreds of high-DR sites, done for you or self-serve.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://synteq.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/synteq.png" width="40" alt="Synteq logo"></a><br>
+      <strong><a href="https://synteq.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">Synteq</a></strong><br>
+      The cloud, built for developers.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://www.canopyapi.co/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://raw.githubusercontent.com/canopy-api/canopy-api-mcp/main/assets/chatgpt/directory-logo-dark.png" width="40" alt="Canopy API logo"></a><br>
+      <strong><a href="https://www.canopyapi.co/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">Canopy API</a></strong><br>
+      Give AI agents live Amazon product data: search, prices, offers, deals, and sales estimates through one MCP server.
+    </td>
+    <td width="33%" valign="top">
+      <strong><a href="https://www.kitze.io/sponsors?ref=kitze%2Fmoodbots">Your product here</a></strong><br>
+      Reach developers in every kitze repo.
+    </td>
+  </tr>
+</table>
+<!-- kitze-sponsors:end -->
 
 | | |
 | --- | --- |
@@ -80,32 +159,37 @@ avatar.destroy();
 | `view` | Extra rotation, `{ yaw, pitch }` in radians. |
 | `depth` | Volume, 0 (flat) to 14. Default: 6. |
 | `reducedMotion` | `true`, `false` or `"system"` (default). |
-| `material` | The body's finish: `"flat"` (default), or an imported material, `fluffy` or `glass`. See [Materials](#materials). |
+| `material` | The body's finish: `"flat"` (default), or an imported material: `fluffy`, `glass`, `pixel`, `clay`, `chrome` or `hologram`. See [Materials](#materials). |
 | `still` | One fixed pose, no animation: an SVG, or one painted canvas for an imported material. Default: `false`. |
 | `renderer` | `"canvas"` (default) or `"scene"`, a CSS 3D scene: more CPU, less video memory for one large avatar. |
 | `label` | Accessible name. Default: the definition's name; `""` for decorative. |
 
 ## Materials
 
-A material is the body's finish. There are three. They are for the web; React Native and Swift draw flat.
+A material is the body's finish. There are seven. They are for the web; React Native and Swift draw flat.
 
 | Material | Import | Look |
 | --- | --- | --- |
-| `"flat"` | Built in. Nothing to import. | Solid color. The default. |
-| `fluffy` | `import { fluffy } from "moodbots/materials/fluffy"` | A coat of fur with the eyes set into it. |
-| `glass` | `import { glass } from "moodbots/materials/glass"` | Tinted glass with reflections and refraction inside the body. It does not refract the page behind the avatar. |
+| `"flat"` | Built in. Nothing to import. | Solid vector color. The default. |
+| `fluffy` | `import { fluffy } from "moodbots/materials/fluffy"` | A coat of plush fur with the eyes set into it. |
+| `glass` | `import { glass } from "moodbots/materials/glass"` | Tinted glass with reflections and refraction inside the body. |
+| `pixel` | `import { pixel } from "moodbots/materials/pixel"` | Crisp 8-bit pixel art with 4x4 Bayer dithering, a pixel outline and blocky eyes. |
+| `clay` | `import { clay } from "moodbots/materials/clay"` | Soft matte polymer clay / designer vinyl toy with micro-grain and glossy eyes. |
+| `chrome` | `import { chrome } from "moodbots/materials/chrome"` | Mirror-polished liquid chrome tinted by the avatar color. |
+| `hologram` | `import { hologram } from "moodbots/materials/hologram"` | Translucent sci-fi CRT hologram with scanlines and glowing visor eyes. |
 
 Mounting ships the flat renderer only. A material is a value you import and pass as `material`, so a bundler leaves out the ones you don't use:
 
 ```ts
 import { mountAvatar } from "moodbots/dom";
-import { glass } from "moodbots/materials/glass";
+import { pixel } from "moodbots/materials/pixel";
 
-const avatar = mountAvatar(element, { definition, material: glass });
+const avatar = mountAvatar(element, { definition, material: pixel });
 avatar.update({ material: "flat" });
 ```
 
-- Fluffy and glass need the canvas renderer and WebGL2, and draw flat without them. `renderer: "scene"` and `renderAvatarSvg` always draw flat.
+- All volumetric materials need the canvas renderer and WebGL2, and fall back to flat without them. `renderer: "scene"` and `renderAvatarSvg` always draw flat.
+- `glass`, `pixel`, `clay`, `chrome` and `hologram` share one WebGL2 context and 3D SDF cache, so switching finishes live is instant.
 - A material is a value, not a name. `material: "fluffy"`, as it was written before, draws flat and logs one warning that names the import. Keep names in storage and links, and map them to the imported values where you render.
 - Writing a material of your own (the `CanvasMaterial` type) is experimental and may change in a minor release.
 

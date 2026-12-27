@@ -1,11 +1,15 @@
 import { fluffy } from 'moodbots/materials/fluffy';
 import { glass } from 'moodbots/materials/glass';
+import { pixel } from 'moodbots/materials/pixel';
+import { clay } from 'moodbots/materials/clay';
+import { chrome } from 'moodbots/materials/chrome';
+import { hologram } from 'moodbots/materials/hologram';
 import type { MaterialName } from './studio/look';
 
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { mountAvatar, type AvatarOptions, type MountedAvatar } from 'moodbots/dom';
 
-const materials = { flat: 'flat', fluffy, glass } as const;
+const materials = { flat: 'flat', fluffy, glass, pixel, clay, chrome, hologram } as const;
 
 export interface MoodbotProps extends Omit<AvatarOptions, 'material'> {
   material?: MaterialName;

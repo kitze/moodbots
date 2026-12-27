@@ -272,6 +272,7 @@
     .bots-scroll {
       flex: 1;
       min-height: 0;
+      max-height: 280px;
       overflow: auto;
       padding: 14px 16px;
       scrollbar-width: thin;
@@ -1579,7 +1580,7 @@
     .face-option {
       display: grid;
       place-items: center;
-      width: 34px;
+      width: 30px;
       height: 28px;
       border-radius: 999px;
       color: var(--faint);

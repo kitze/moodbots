@@ -150,12 +150,16 @@ export function FaceToggle({ mood, onMood }: { mood: AvatarMood; onMood: (mood: 
   return <RadioGroup label="Mood" value={mood} options={MOODS} onChange={onMood} className="face-segmented" itemClassName="face-option" iconOnly render={(o) => <Eyes mood={o.value} />} />;
 }
 
-/* The material as a toggle of two faces: one smooth, one with fur standing off its edge. */
+/* The material toggle: crisp glyphs for every finish. */
 
 const MATERIALS: Choice<MaterialName>[] = [
-  { value: "flat", label: "Flat", hint: "Solid color" },
-  { value: "fluffy", label: "Fluffy", hint: "Brushed fur" },
-  { value: "glass", label: "Glass", hint: "Glossy glass" },
+  { value: "flat", label: "Flat", hint: "Solid vector" },
+  { value: "fluffy", label: "Fluffy", hint: "Brushed plush fur" },
+  { value: "glass", label: "Glass", hint: "Refractive glass" },
+  { value: "pixel", label: "Pixel", hint: "8-bit pixel art" },
+  { value: "clay", label: "Clay", hint: "Matte vinyl clay" },
+  { value: "chrome", label: "Chrome", hint: "Liquid chrome" },
+  { value: "hologram", label: "Holo", hint: "CRT hologram" },
 ];
 
 const SMOOTH_FACE = "M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM8.9 10.2a1 1 0 0 1 2 0v3.2a1 1 0 0 1-2 0ZM13.1 10.2a1 1 0 0 1 2 0v3.2a1 1 0 0 1-2 0Z";
@@ -173,6 +177,43 @@ function Face({ material }: { material: MaterialName }) {
         <path d="M8.1 8.3a5.4 5.4 0 0 1 4.6-1.7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         <rect x="9" y="10.4" width="1.9" height="3.2" rx="0.95" fill="currentColor" />
         <rect x="13.1" y="10.4" width="1.9" height="3.2" rx="0.95" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (material === "pixel") {
+    return (
+      <svg className="face-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M7 5h10v2h2v10h-2v2H7v-2H5V7h2V5Zm2 5v4h2v-4H9Zm4 0v4h2v-4h-2Z"
+          fill="currentColor"
+          fillRule="evenodd"
+        />
+      </svg>
+    );
+  }
+  if (material === "clay") {
+    return (
+      <svg className="face-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="7.6" fill="currentColor" opacity="0.32" />
+        <circle cx="11.2" cy="11.2" r="5.8" fill="currentColor" opacity="0.55" />
+        <rect x="8.8" y="10.1" width="2" height="3.4" rx="1" fill="currentColor" />
+        <rect x="13.2" y="10.1" width="2" height="3.4" rx="1" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (material === "chrome") {
+    return (
+      <svg className="face-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M5.5 11.2c2.3-1.4 4.4 1.4 6.6 0s4.2 1.4 6.4 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M8.5 7.5 10.8 9.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (material === "hologram") {
+    return (
+      <svg className="face-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6.5 7h11M5 10.5h14M5 14h14M7 17.5h10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
       </svg>
     );
   }

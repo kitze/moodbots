@@ -45,7 +45,14 @@ export interface CanvasMaterial {
 export type AvatarMaterial = 'flat' | CanvasMaterial;
 
 /** Where each built-in material is imported from, for a host that still passes its name. */
-const ENTRIES: Record<string, string> = { fluffy: 'moodbots/materials/fluffy', glass: 'moodbots/materials/glass' };
+const ENTRIES: Record<string, string> = {
+  fluffy: 'moodbots/materials/fluffy',
+  glass: 'moodbots/materials/glass',
+  pixel: 'moodbots/materials/pixel',
+  clay: 'moodbots/materials/clay',
+  chrome: 'moodbots/materials/chrome',
+  hologram: 'moodbots/materials/hologram',
+};
 const warned = new Set<string>();
 
 /**

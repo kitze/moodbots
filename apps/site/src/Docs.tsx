@@ -39,11 +39,15 @@ const STATE_USAGE = `${STATES_SOURCE.replace(/^export /gm, "").trim()}
 
 avatar.update({ state: asking });`;
 
-/** The three finishes, in the order of the Studio's toggle, each with the import it needs. */
+/** The seven finishes, in the order of the Studio's toggle, each with the import it needs. */
 const MATERIALS: { name: MaterialName; label: string; text: string; code: string }[] = [
   { name: "flat", label: "Flat", text: "Solid color. The default, built in.", code: `// Built in. Nothing to import.` },
   { name: "fluffy", label: "Fluffy", text: "A coat of fur, with the eyes set into it.", code: `import { fluffy } from "moodbots/materials/fluffy";` },
   { name: "glass", label: "Glass", text: "Tinted glass that reflects and refracts.", code: `import { glass } from "moodbots/materials/glass";` },
+  { name: "pixel", label: "Pixel", text: "Crisp 8-bit pixel art with Bayer dithering and a pixel outline.", code: `import { pixel } from "moodbots/materials/pixel";` },
+  { name: "clay", label: "Clay", text: "Soft matte designer vinyl with micro-grain and glossy eyes.", code: `import { clay } from "moodbots/materials/clay";` },
+  { name: "chrome", label: "Chrome", text: "Mirror-polished liquid metal tinted by the avatar color.", code: `import { chrome } from "moodbots/materials/chrome";` },
+  { name: "hologram", label: "Holo", text: "Translucent CRT hologram with scanlines and glowing visor eyes.", code: `import { hologram } from "moodbots/materials/hologram";` },
 ];
 
 const REACT_USAGE = `import { useEffect, useRef } from "react";
@@ -109,7 +113,7 @@ const PROPS: [string, string][] = [
   ["view", "Extra rotation, { yaw, pitch } in radians."],
   ["depth", "Volume, 0 (flat) to 14. Default: 6."],
   ["reducedMotion", 'true, false or "system" (default).'],
-  ["material", 'The body\'s finish: "flat" (default), or an imported material, fluffy or glass (see Materials).'],
+  ["material", 'The body\'s finish: "flat" (default), or an imported material: fluffy, glass, pixel, clay, chrome or hologram (see Materials).'],
   ["still", "One fixed pose, no animation: an SVG, or one painted canvas for an imported material. Default: false."],
   ["renderer", '"canvas" (default) or "scene", a CSS 3D scene: more CPU, less video memory for one large avatar.'],
   ["label", 'Accessible name. Default: the definition\'s name; "" for decorative.'],

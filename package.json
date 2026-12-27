@@ -57,6 +57,26 @@
       "types": "./packages/core/dist/dom/materials/glass.d.ts",
       "default": "./packages/core/dist/dom/materials/glass.js"
     },
+    "./materials/pixel": {
+      "moodbots/source": "./packages/core/src/dom/materials/pixel.ts",
+      "types": "./packages/core/dist/dom/materials/pixel.d.ts",
+      "default": "./packages/core/dist/dom/materials/pixel.js"
+    },
+    "./materials/clay": {
+      "moodbots/source": "./packages/core/src/dom/materials/clay.ts",
+      "types": "./packages/core/dist/dom/materials/clay.d.ts",
+      "default": "./packages/core/dist/dom/materials/clay.js"
+    },
+    "./materials/chrome": {
+      "moodbots/source": "./packages/core/src/dom/materials/chrome.ts",
+      "types": "./packages/core/dist/dom/materials/chrome.d.ts",
+      "default": "./packages/core/dist/dom/materials/chrome.js"
+    },
+    "./materials/hologram": {
+      "moodbots/source": "./packages/core/src/dom/materials/hologram.ts",
+      "types": "./packages/core/dist/dom/materials/hologram.d.ts",
+      "default": "./packages/core/dist/dom/materials/hologram.js"
+    },
     "./react-native": "./packages/react-native/src/index.ts",
     "./package.json": "./package.json"
   },

@@ -64,40 +64,20 @@
       line-height: 1.1;
     }
 
-    /*
-     * The studio is one window tall: the picker takes the height left and scrolls inside
-     * (studio.css). A window too short for that scrolls as a whole.
-     */
+    /* Keep the studio scrollable so the live sponsors rail below it is always reachable. */
     &.route-studio {
-      height: 100dvh;
-      min-height: 0;
-      overflow-y: auto;
+      min-height: 100dvh;
     }
 
-    /* Landscape studio: studio.css lays out the two columns inside, which always fit. */
-    @media (min-aspect-ratio: 5/4) and (min-width: 900px), (max-height: 560px) and (min-aspect-ratio: 5/4) {
-      &.route-studio {
-        height: 100dvh;
-        min-height: 0;
-        overflow: hidden;
-      }
-    }
-
-    /* Wide screens: the header floats over the top corners, so the studio still fits one screen. */
+    /* Wide screens: keep the header in flow so the sponsor pill never collides with the stage controls. */
     @media (min-width: 1000px) {
       .site-top {
-        position: absolute;
-        inset: 0 0 auto;
-        z-index: 1;
-        pointer-events: none;
-      }
-
-      .site-top > * {
-        pointer-events: auto;
+        padding: 14px 24px 0;
+        align-items: center;
       }
 
       .page {
-        padding-top: 88px;
+        padding-top: 28px;
       }
     }
 

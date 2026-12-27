@@ -18,7 +18,9 @@ const side = Math.ceil(Math.sqrt(keys.length));
 export function AvatarThumbnail({ definition, color, material }: { definition: AvatarDefinition; color: string; material: MaterialName }) {
   const cell = material === "fluffy" ? cells.get(thumbnailKey(definition, color)) : undefined;
   if (cell === undefined) {
-    return <Moodbot className="avatar-view" definition={definition} color={color} material={material} still view={THUMB_VIEW} lookAt={THUMB_LOOK} label="" />;
+    // Keep the 123-avatar picker instant: SDF finishes render live on the Stage, while picker cells use crisp flat SVGs.
+    const thumbMaterial: MaterialName = material === "fluffy" ? "fluffy" : "flat";
+    return <Moodbot className="avatar-view" definition={definition} color={color} material={thumbMaterial} still view={THUMB_VIEW} lookAt={THUMB_LOOK} label="" />;
   }
   // Background positions in percent run from the first cell (0%) to the last (100%).
   const step = 100 / Math.max(1, side - 1);

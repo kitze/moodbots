@@ -54,7 +54,7 @@ export function App() {
           {route === "studio" ? <Studio look={look} setLook={setLook} /> : route === "docs" ? <Docs material={look.material} /> : <Contributors />}
         </Suspense>
       </PageErrorBoundary>
-      {route === "studio" ? null : <Sponsors />}
+      <Sponsors />
       <Credit />
     </div>
   );
