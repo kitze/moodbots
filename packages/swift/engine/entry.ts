@@ -3,7 +3,7 @@
  * encoding of its frames. Swift asks for a frame, reads the numbers straight out of `buffer`, and
  * draws them (see Frame.swift, which is this file's other half).
  *
- * scripts/build-engine.ts bundles this into Sources/BotAvatarKit/Resources/engine.js.
+ * scripts/build-engine.ts bundles this into Sources/Moodbots/Resources/engine.js.
  */
 import { createAnimator, type Animator } from '../../core/src/animator.ts';
 import { examples } from '../../core/src/examples.ts';
@@ -259,4 +259,4 @@ const engine = {
 
 export type Engine = typeof engine;
 
-(globalThis as { BotAvatarEngine?: Engine }).BotAvatarEngine = engine;
+(globalThis as { MoodbotEngine?: Engine }).MoodbotEngine = engine;

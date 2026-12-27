@@ -1,7 +1,7 @@
 import type { MaterialName } from "./look";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import type { AvatarDefinition, AvatarMood, AvatarState } from "open-bot-avatar";
-import { BotAvatar } from "../BotAvatar";
+import type { AvatarDefinition, AvatarMood, AvatarState } from "moodbots";
+import { Moodbot } from "../Moodbot";
 import { Icon } from "./ui";
 import { FaceToggle, MaterialToggle, MOODS, STATES, StatePills } from "./pickers";
 
@@ -132,7 +132,7 @@ export function Stage({ definition, color, material, state, mood, followCursor, 
       onDoubleClick={reset}
       onKeyDown={onKeyDown}
     >
-      <BotAvatar
+      <Moodbot
         className="avatar-view stage-avatar"
         definition={definition}
         color={color}

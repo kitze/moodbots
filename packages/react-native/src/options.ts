@@ -1,6 +1,6 @@
-import type { AvatarDefinition, AvatarMood, AvatarState } from 'open-bot-avatar';
-import { examples } from 'open-bot-avatar';
-import { avatarColors, gallery } from 'open-bot-avatar/gallery';
+import type { AvatarDefinition, AvatarMood, AvatarState } from 'moodbots';
+import { examples } from 'moodbots';
+import { avatarColors, gallery } from 'moodbots/gallery';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 /**
@@ -9,7 +9,7 @@ import type { StyleProp, ViewStyle } from 'react-native';
  */
 export const MARGIN = 0.34;
 
-export interface BotAvatarProps {
+export interface MoodbotProps {
   /** A built-in avatar by its id (see `avatars`), or a definition of your own. */
   avatar: string | AvatarDefinition;
   /** What it is doing (default `idle`). Changes ease from what is on screen. */
@@ -42,7 +42,7 @@ const byId = new Map(avatars.map((definition) => [definition.id, definition]));
 export function definitionOf(avatar: string | AvatarDefinition): AvatarDefinition {
   if (typeof avatar !== 'string') return avatar;
   const known = byId.get(avatar);
-  if (!known) throw new Error(`BotAvatar: no avatar is called "${avatar}"`);
+  if (!known) throw new Error(`Moodbot: no avatar is called "${avatar}"`);
   return known;
 }
 

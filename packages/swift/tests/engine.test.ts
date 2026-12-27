@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { Engine } from '../engine/entry.ts';
 import { ENGINE, GENERATED, engineSource, generatedSource } from '../scripts/build-engine.ts';
 
-const REBUILD = 'run: pnpm --filter bot-avatar-swift-engine build';
+const REBUILD = 'run: pnpm --filter moodbots-swift-engine build';
 
 describe('the Swift package', () => {
   it('has an engine built from the core as it is', async () => {
@@ -17,7 +17,7 @@ describe('the Swift package', () => {
     // A context like JavaScriptCore's own: no console, performance, document or timers.
     const context = createContext({});
     runInContext(readFileSync(ENGINE, 'utf8'), context);
-    const engine = runInContext('BotAvatarEngine', context) as Engine;
+    const engine = runInContext('MoodbotEngine', context) as Engine;
     const config = { shape: 'cat', state: 'love', mood: 'neutral', size: 96, reducedMotion: false };
     const id = engine.configure(0, JSON.stringify(config));
     expect(engine.frame(id, 0, 0).split('\n').length).toBeGreaterThan(5);

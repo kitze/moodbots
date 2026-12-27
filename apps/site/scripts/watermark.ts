@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import opentype from 'opentype.js';
 
-const TEXT = 'Open Bot Avatar';
+const TEXT = 'Moodbots';
 const SIZE = 13; // px
 const GAP = 34; // px between names in a row
 const ROW = 28; // px between rows

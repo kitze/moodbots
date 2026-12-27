@@ -3,21 +3,21 @@ import { parse, render } from "sugar-high/core";
 import * as typescript from "sugar-high/lang/typescript";
 import * as shell from "sugar-high/lang/shell";
 import * as json from "sugar-high/lang/json";
-import { examples, getExample, type AvatarState, type AvatarStateDefinition } from "open-bot-avatar";
+import { examples, getExample, type AvatarState, type AvatarStateDefinition } from "moodbots";
 import { GALLERY } from "./gallery";
 import { SIGNATURE, defaultColor, type MaterialName } from "./studio/look";
 import { RadioGroup } from "./studio/pickers";
 import type { Choice } from "./studio/ui";
-import { BotAvatar } from "./BotAvatar";
+import { Moodbot } from "./Moodbot";
 import { REPO } from "./route";
 // The custom states the page shows are the code it runs: one module, read once as text.
 import { asking, listening } from "./docs/states";
 import STATES_SOURCE from "./docs/states.ts?raw";
 
-const INSTALL = `pnpm add open-bot-avatar`;
+const INSTALL = `pnpm add moodbots`;
 
-const USAGE = `import { getExample } from "open-bot-avatar";
-import { mountAvatar } from "open-bot-avatar/dom";
+const USAGE = `import { getExample } from "moodbots";
+import { mountAvatar } from "moodbots/dom";
 
 const avatar = mountAvatar(document.querySelector("#bot")!, {
   definition: getExample("mug")!,
@@ -28,8 +28,8 @@ const avatar = mountAvatar(document.querySelector("#bot")!, {
 avatar.update({ state: "working", mood: "happy" }); // any subset of the options
 avatar.destroy();`;
 
-const MATERIAL_USAGE = `import { mountAvatar } from "open-bot-avatar/dom";
-import { glass } from "open-bot-avatar/materials/glass";
+const MATERIAL_USAGE = `import { mountAvatar } from "moodbots/dom";
+import { glass } from "moodbots/materials/glass";
 
 const avatar = mountAvatar(element, { definition, material: glass });
 avatar.update({ material: "flat" });`;
@@ -42,14 +42,14 @@ avatar.update({ state: asking });`;
 /** The three finishes, in the order of the Studio's toggle, each with the import it needs. */
 const MATERIALS: { name: MaterialName; label: string; text: string; code: string }[] = [
   { name: "flat", label: "Flat", text: "Solid color. The default, built in.", code: `// Built in. Nothing to import.` },
-  { name: "fluffy", label: "Fluffy", text: "A coat of fur, with the eyes set into it.", code: `import { fluffy } from "open-bot-avatar/materials/fluffy";` },
-  { name: "glass", label: "Glass", text: "Tinted glass that reflects and refracts.", code: `import { glass } from "open-bot-avatar/materials/glass";` },
+  { name: "fluffy", label: "Fluffy", text: "A coat of fur, with the eyes set into it.", code: `import { fluffy } from "moodbots/materials/fluffy";` },
+  { name: "glass", label: "Glass", text: "Tinted glass that reflects and refracts.", code: `import { glass } from "moodbots/materials/glass";` },
 ];
 
 const REACT_USAGE = `import { useEffect, useRef } from "react";
-import { mountAvatar, type AvatarOptions, type MountedAvatar } from "open-bot-avatar/dom";
+import { mountAvatar, type AvatarOptions, type MountedAvatar } from "moodbots/dom";
 
-export function BotAvatar({ size = 96, ...options }: AvatarOptions & { size?: number }) {
+export function Moodbot({ size = 96, ...options }: AvatarOptions & { size?: number }) {
   const host = useRef<HTMLDivElement>(null);
   const avatar = useRef<MountedAvatar | null>(null);
   useEffect(() => {
@@ -60,7 +60,7 @@ export function BotAvatar({ size = 96, ...options }: AvatarOptions & { size?: nu
   return <div ref={host} style={{ width: size, aspectRatio: "1" }} />;
 }`;
 
-const STILL_USAGE = `import { avatarFrame, renderAvatarSvg, validateAvatar } from "open-bot-avatar";
+const STILL_USAGE = `import { avatarFrame, renderAvatarSvg, validateAvatar } from "moodbots";
 
 const result = validateAvatar(JSON.parse(json));
 if (result.ok) {
@@ -128,7 +128,7 @@ function MaterialRow({ state, size }: { state?: AvatarState | AvatarStateDefinit
     <div className={`finishes finishes-${size}`}>
       {MATERIALS.map((m, i) => (
         <figure key={m.name} className="finish">
-          <BotAvatar className="avatar-view finish-avatar" definition={MUG} color={SIGNATURE} material={m.name} state={state} followPointer label={`${MUG.name}, ${m.label.toLowerCase()}`} />
+          <Moodbot className="avatar-view finish-avatar" definition={MUG} color={SIGNATURE} material={m.name} state={state} followPointer label={`${MUG.name}, ${m.label.toLowerCase()}`} />
           <figcaption>
             <strong>{m.label}</strong>
             {size === "large" ? (
@@ -169,13 +169,13 @@ export function Docs({ material }: { material: MaterialName }) {
   return (
     <main className="page docs">
       <section className="page-head">
-        <BotAvatar className="avatar-view docs-avatar" definition={PICK} material={material} color={defaultColor(PICK.id)} followPointer label="" />
+        <Moodbot className="avatar-view docs-avatar" definition={PICK} material={material} color={defaultColor(PICK.id)} followPointer label="" />
         <h1>Docs</h1>
         <p className="lead">A JSON spec and renderer for interactive agent avatars.</p>
         <ul className="lead what">
           <li>Spec: one SVG path, and where the eyes sit.</li>
           <li>
-            Renderer: the <code>open-bot-avatar</code> package, with no dependencies.
+            Renderer: the <code>moodbots</code> package, with no dependencies.
           </li>
           <li>
             <a href="#/">Editor</a>: pick, color, generate and import avatars.

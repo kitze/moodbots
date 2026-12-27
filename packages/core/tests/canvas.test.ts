@@ -215,7 +215,7 @@ describe('mountAvatar on a canvas', () => {
       expect(painted(el).some((call) => call.op === 'fill')).toBe(true);
       expect(painted(el).some((call) => call.op === 'drawImage')).toBe(false);
       expect(warn).toHaveBeenCalledTimes(1);
-      expect(warn.mock.calls[0][0]).toContain('Import { fluffy } from "open-bot-avatar/materials/fluffy"');
+      expect(warn.mock.calls[0][0]).toContain('Import { fluffy } from "moodbots/materials/fluffy"');
       avatar.update({ material: 'flat' });
       avatar.update({ material: undefined });
       await frame();

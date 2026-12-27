@@ -2,8 +2,8 @@
  * The moments every renderer draws for the parity check: each state twice, each avatar turned a
  * little further than the one before, and changes of state part way.
  */
-import { EXPRESSIONS, STATES, examples, type AvatarDefinition, type AvatarFrame, type AvatarState, type RenderOptions } from 'open-bot-avatar';
-import { avatarColors, gallery } from 'open-bot-avatar/gallery';
+import { EXPRESSIONS, STATES, examples, type AvatarDefinition, type AvatarFrame, type AvatarState, type RenderOptions } from 'moodbots';
+import { avatarColors, gallery } from 'moodbots/gallery';
 
 export interface Moment { name: string; definition: AvatarDefinition; options: RenderOptions }
 

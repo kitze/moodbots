@@ -1,4 +1,4 @@
-import BotAvatarKit
+import Moodbots
 import SwiftUI
 
 @main
@@ -53,7 +53,7 @@ struct StatesPage: View {
     @State private var look: CGPoint?
 
     var body: some View {
-        BotAvatar(shape, state: state, mood: happy ? .happy : .neutral, size: 190, lookAt: look)
+        Moodbot(shape, state: state, mood: happy ? .happy : .neutral, size: 190, lookAt: look)
             .padding(50)
             .contentShape(Rectangle())
             .gesture(
@@ -108,7 +108,7 @@ struct GalleryPage: View {
                         open()
                     } label: {
                         VStack(spacing: 6) {
-                            BotAvatar(shape, state: state, mood: happy ? .happy : .neutral, size: 64, label: "")
+                            Moodbot(shape, state: state, mood: happy ? .happy : .neutral, size: 64, label: "")
                             Text(shape.name).font(.caption).lineLimit(1)
                         }
                         .frame(maxWidth: .infinity)

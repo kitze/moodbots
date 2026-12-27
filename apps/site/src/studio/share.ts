@@ -1,5 +1,5 @@
 import type { MaterialName } from "./look";
-import { isMood, isState, resolveLook, validateAvatar, type AvatarDefinition, type AvatarMood, type AvatarState } from "open-bot-avatar";
+import { isMood, isState, resolveLook, validateAvatar, type AvatarDefinition, type AvatarMood, type AvatarState } from "moodbots";
 import { DEFAULT_LOOK, PALETTE, defaultColor, readMaterial, type LookState } from "./look";
 
 /**

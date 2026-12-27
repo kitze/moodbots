@@ -2,11 +2,11 @@ import SwiftUI
 
 /// A live avatar.
 ///
-///     BotAvatar(.cat, state: .debugging, size: 96)
-///     BotAvatar("piggy-bank", state: bot.isBusy ? .working : .idle, color: "#1f7cf2")
+///     Moodbot(.cat, state: .debugging, size: 96)
+///     Moodbot("piggy-bank", state: bot.isBusy ? .working : .idle, color: "#1f7cf2")
 ///
 /// Props such as hearts and hammers reach up to about a quarter of its size outside its frame.
-public struct BotAvatar: View {
+public struct Moodbot: View {
     private var options: AvatarOptions
     private let size: CGFloat?
 
@@ -44,14 +44,14 @@ public struct BotAvatar: View {
 #if canImport(UIKit)
 private struct Representable: UIViewRepresentable {
     let options: AvatarOptions
-    func makeUIView(context: Context) -> BotAvatarView { BotAvatarView(options) }
-    func updateUIView(_ view: BotAvatarView, context: Context) { view.options = options }
+    func makeUIView(context: Context) -> MoodbotView { MoodbotView(options) }
+    func updateUIView(_ view: MoodbotView, context: Context) { view.options = options }
 }
 #else
 private struct Representable: NSViewRepresentable {
     let options: AvatarOptions
-    func makeNSView(context: Context) -> BotAvatarView { BotAvatarView(options) }
-    func updateNSView(_ view: BotAvatarView, context: Context) { view.options = options }
+    func makeNSView(context: Context) -> MoodbotView { MoodbotView(options) }
+    func updateNSView(_ view: MoodbotView, context: Context) { view.options = options }
 }
 #endif
 

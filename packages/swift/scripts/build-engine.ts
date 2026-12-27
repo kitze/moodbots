@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Bundle the core into Sources/BotAvatarKit/Resources/engine.js and write the avatars and states the
+ * Bundle the core into Sources/Moodbots/Resources/engine.js and write the avatars and states the
  * Swift API names (Generated.swift). Both are checked in, so the package builds without Node; a
  * test compares them. Run it after any change to packages/core/src or gallery/:
  *
- *   pnpm --filter bot-avatar-swift-engine build
+ *   pnpm --filter moodbots-swift-engine build
  */
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -15,8 +15,8 @@ import { avatarColors, gallery } from '../../core/src/gallery.ts';
 import { STATES } from '../../core/src/motion.ts';
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
-export const ENGINE = path('../Sources/BotAvatarKit/Resources/engine.js');
-export const GENERATED = path('../Sources/BotAvatarKit/Generated.swift');
+export const ENGINE = path('../Sources/Moodbots/Resources/engine.js');
+export const GENERATED = path('../Sources/Moodbots/Generated.swift');
 
 export async function engineSource(): Promise<string> {
   const build = await rolldown({ input: path('../engine/entry.ts'), transform: { target: 'safari16' }, logLevel: 'warn' });

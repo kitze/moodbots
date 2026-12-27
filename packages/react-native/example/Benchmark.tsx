@@ -1,6 +1,6 @@
 import { Skia } from '@shopify/react-native-skia';
-import { avatarFrame, examples, liveFrame, type AvatarState } from 'open-bot-avatar';
-import { gallery } from 'open-bot-avatar/gallery';
+import { avatarFrame, examples, liveFrame, type AvatarState } from 'moodbots';
+import { gallery } from 'moodbots/gallery';
 import { useEffect, useState } from 'react';
 import { ScrollView, Text } from 'react-native';
 import { createPainter } from '../src/draw';

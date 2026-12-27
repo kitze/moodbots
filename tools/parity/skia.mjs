@@ -5,7 +5,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { avatarFrame, liveFrame } from 'open-bot-avatar';
+import { avatarFrame, liveFrame } from 'moodbots';
 import { createPainter } from '../../packages/react-native/src/draw.ts';
 import { moments } from './moments.ts';
 

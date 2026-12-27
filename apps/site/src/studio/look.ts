@@ -1,4 +1,4 @@
-import { resolveLook, type AvatarMood, type AvatarState } from "open-bot-avatar";
+import { resolveLook, type AvatarMood, type AvatarState } from "moodbots";
 import DEFAULT_COLORS from "../../../../gallery/colors.json";
 
 export type MotionPreference = "system" | "reduced" | "full";

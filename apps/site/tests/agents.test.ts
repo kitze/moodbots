@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { AGENT_TARGET_IDS, agentLink, deepLink } from "../src/studio/agents.ts";
 import { AVATAR_SYSTEM_PROMPT, PROMPT_FILE, buildBrief, buildRepairBrief, promptUrl } from "../src/studio/brief.ts";
-import { getExample } from "open-bot-avatar";
+import { getExample } from "moodbots";
 
 const prompt = "Design a mug & a cup + saucer\nline two: 100% done?";
 
@@ -29,7 +29,7 @@ describe("agent links", () => {
 });
 
 describe("prompts sent to apps", () => {
-  const url = "https://example.github.io/open-bot-avatar/prompt.md";
+  const url = "https://example.github.io/moodbots/prompt.md";
 
   it("link the hosted design prompt instead of carrying it", () => {
     const brief = buildBrief("a barbell for my gym coach", url);

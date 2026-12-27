@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Write the parity check's moments, with the web's SVG of each, to cases.json in the folder given. */
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { avatarFrame, renderAvatarSvg } from 'open-bot-avatar';
+import { avatarFrame, renderAvatarSvg } from 'moodbots';
 import { digest, moments } from './moments.ts';
 
 const dir = process.argv[2];

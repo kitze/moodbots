@@ -1,10 +1,10 @@
 import { Skia, SkiaPictureView } from '@shopify/react-native-skia';
-import { createAnimator, liveFrame, type AvatarDefinition } from 'open-bot-avatar';
+import { createAnimator, liveFrame, type AvatarDefinition } from 'moodbots';
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { cancel, reducedMotion as system, request, type Subscriber } from './clock';
 import { createPainter, type Painter } from './draw';
-import { colorOf, definitionOf, MARGIN, type BotAvatarProps } from './options';
+import { colorOf, definitionOf, MARGIN, type MoodbotProps } from './options';
 
 /** Below this size, or in calm steady motion, an avatar redraws at 30 frames a second instead of 60. */
 const SMALL = 128;
@@ -16,7 +16,7 @@ let shared: Painter | undefined;
 /** Definitions drawn before: the core has them ready. */
 const prepared = new WeakSet<AvatarDefinition>();
 
-type Live = Required<Pick<BotAvatarProps, 'state' | 'mood' | 'size'>> & Pick<BotAvatarProps, 'color' | 'eyeColor' | 'depth' | 'lookAt' | 'view'> & {
+type Live = Required<Pick<MoodbotProps, 'state' | 'mood' | 'size'>> & Pick<MoodbotProps, 'color' | 'eyeColor' | 'depth' | 'lookAt' | 'view'> & {
   definition: AvatarDefinition;
   reducedMotion: boolean;
 };
@@ -65,16 +65,16 @@ class Player implements Subscriber {
     } catch (error) {
       // Once, not every frame: the next change of options tries again.
       this.#failed = true;
-      console.error('BotAvatar:', error);
+      console.error('Moodbot:', error);
       return null;
     }
   }
 }
 
 /** A live avatar, drawn by the same engine as on the web. */
-export function BotAvatar({
+export function Moodbot({
   avatar, state = 'idle', mood = 'neutral', color, eyeColor, size = 96, depth, lookAt, view: turn, reducedMotion = 'system', paused = false, label, style,
-}: BotAvatarProps) {
+}: MoodbotProps) {
   const definition = useMemo(() => definitionOf(avatar), [avatar]);
   const systemReduced = useSyncExternalStore(system.subscribe, system.get, system.get);
   const live: Live = { definition, state, mood, color, eyeColor, size, depth, lookAt, view: turn, reducedMotion: reducedMotion === 'system' ? systemReduced : reducedMotion };

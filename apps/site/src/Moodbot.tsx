@@ -1,13 +1,13 @@
-import { fluffy } from 'open-bot-avatar/materials/fluffy';
-import { glass } from 'open-bot-avatar/materials/glass';
+import { fluffy } from 'moodbots/materials/fluffy';
+import { glass } from 'moodbots/materials/glass';
 import type { MaterialName } from './studio/look';
 
 import { useEffect, useRef, type CSSProperties } from 'react';
-import { mountAvatar, type AvatarOptions, type MountedAvatar } from 'open-bot-avatar/dom';
+import { mountAvatar, type AvatarOptions, type MountedAvatar } from 'moodbots/dom';
 
 const materials = { flat: 'flat', fluffy, glass } as const;
 
-export interface BotAvatarProps extends Omit<AvatarOptions, 'material'> {
+export interface MoodbotProps extends Omit<AvatarOptions, 'material'> {
   material?: MaterialName;
   /** Width and height (the avatar is square): a number of pixels or any CSS length. Omit to fill the width. */
   size?: number | string;
@@ -20,7 +20,7 @@ export interface BotAvatarProps extends Omit<AvatarOptions, 'material'> {
  * changes state and mood smoothly and, with `followPointer`, looks toward the cursor), or with `still` a
  * single static image. The Docs page shows the same pattern for other apps to copy.
  */
-export function BotAvatar({ size, className, style, ...options }: BotAvatarProps) {
+export function Moodbot({ size, className, style, ...options }: MoodbotProps) {
   const host = useRef<HTMLDivElement>(null);
   const avatar = useRef<MountedAvatar | null>(null);
   const latest = useRef(options);

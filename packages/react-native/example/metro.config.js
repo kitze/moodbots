@@ -8,7 +8,7 @@ config.watchFolders = [path.join(repository, 'packages'), path.join(repository, 
 config.resolver.nodeModulesPaths = [path.join(__dirname, 'node_modules')];
 config.resolver.disableHierarchicalLookup = true;
 config.resolver.extraNodeModules = {
-  '@bot-avatar/react-native': path.join(repository, 'packages/react-native'),
-  'open-bot-avatar': path.join(repository, 'packages/core'),
+  'moodbots/react-native': path.join(repository, 'packages/react-native'),
+  'moodbots': path.join(repository, 'packages/core'),
 };
 module.exports = config;

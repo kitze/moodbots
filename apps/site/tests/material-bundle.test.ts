@@ -7,22 +7,22 @@ import { build } from 'vite';
 describe('opt-in material bundles', () => {
   it.each([
     { name: 'flat', imports: '', material: '', fluffy: false, glass: false },
-    { name: 'fluffy', imports: 'import { fluffy } from "open-bot-avatar/materials/fluffy";', material: 'material: fluffy,', fluffy: true, glass: false },
-    { name: 'glass', imports: 'import { glass } from "open-bot-avatar/materials/glass";', material: 'material: glass,', fluffy: false, glass: true },
-    { name: 'unused imports', imports: 'import { fluffy } from "open-bot-avatar/materials/fluffy"; import { glass } from "open-bot-avatar/materials/glass";', material: '', fluffy: false, glass: false },
-    { name: 'both', imports: 'import { fluffy } from "open-bot-avatar/materials/fluffy"; import { glass } from "open-bot-avatar/materials/glass";', material: 'material: location.hash ? fluffy : glass,', fluffy: true, glass: true },
+    { name: 'fluffy', imports: 'import { fluffy } from "moodbots/materials/fluffy";', material: 'material: fluffy,', fluffy: true, glass: false },
+    { name: 'glass', imports: 'import { glass } from "moodbots/materials/glass";', material: 'material: glass,', fluffy: false, glass: true },
+    { name: 'unused imports', imports: 'import { fluffy } from "moodbots/materials/fluffy"; import { glass } from "moodbots/materials/glass";', material: '', fluffy: false, glass: false },
+    { name: 'both', imports: 'import { fluffy } from "moodbots/materials/fluffy"; import { glass } from "moodbots/materials/glass";', material: 'material: location.hash ? fluffy : glass,', fluffy: true, glass: true },
   ])('$name ships only the requested renderers', async ({ name, imports, material, fluffy, glass }) => {
     const result = await build({
       configFile: false,
       root: fileURLToPath(new URL('..', import.meta.url)),
       logLevel: 'silent',
-      resolve: { conditions: process.env.AVATAR_BUNDLE_DIST ? [] : ['open-bot-avatar/source'] },
+      resolve: { conditions: process.env.AVATAR_BUNDLE_DIST ? [] : ['moodbots/source'] },
       plugins: [{
         name: 'consumer-fixture',
         resolveId: (id) => id.endsWith('virtual:consumer') ? '\0consumer' : null,
         load: (id) => id === '\0consumer' ? `
-          import { mountAvatar } from 'open-bot-avatar/dom';
-          import { getExample } from 'open-bot-avatar';
+          import { mountAvatar } from 'moodbots/dom';
+          import { getExample } from 'moodbots';
           ${imports}
           export const avatar = mountAvatar(document.body, {
             definition: getExample('mug'), ${material}

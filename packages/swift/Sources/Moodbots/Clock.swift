@@ -15,7 +15,7 @@ import AppKit
 final class Clock: NSObject {
     static let shared = Clock()
 
-    private let views = NSHashTable<BotAvatarView>.weakObjects()
+    private let views = NSHashTable<MoodbotView>.weakObjects()
     private let lanes = (0..<min(4, max(2, ProcessInfo.processInfo.activeProcessorCount / 2))).map { Lane("lane\($0)") }
     /// Lanes still drawing: their avatars skip ticks until they are done, so work never piles up.
     private var busy: Set<ObjectIdentifier> = []
@@ -61,7 +61,7 @@ final class Clock: NSObject {
         var calm = false
     }
 
-    private struct Target: @unchecked Sendable { weak var view: BotAvatarView? }
+    private struct Target: @unchecked Sendable { weak var view: MoodbotView? }
 
     #if !canImport(UIKit)
     private override init() {
@@ -77,12 +77,12 @@ final class Clock: NSObject {
     }
     #endif
 
-    func add(_ view: BotAvatarView) {
+    func add(_ view: MoodbotView) {
         views.add(view)
         wake()
     }
 
-    func remove(_ view: BotAvatarView) { views.remove(view) }
+    func remove(_ view: MoodbotView) { views.remove(view) }
 
     func wake() {
         if link == nil {

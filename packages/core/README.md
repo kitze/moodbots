@@ -1,13 +1,13 @@
-# open-bot-avatar
+# moodbots
 
-Open Bot Avatar renders object avatars from an SVG silhouette and eye placement. The renderer adds volume, blinking, gaze and motion.
+Moodbots renders object avatars from an SVG silhouette and eye placement. The renderer adds volume, blinking, gaze and motion.
 
-The `open-bot-avatar` package has no dependencies. Its main entry point works without a DOM; `open-bot-avatar/dom` adds browser mounting and pointer tracking.
+The `moodbots` package has no dependencies. Its main entry point works without a DOM; `moodbots/dom` adds browser mounting and pointer tracking.
 
 ## Install
 
 ```sh
-pnpm add open-bot-avatar
+pnpm add moodbots
 ```
 
 ## Mount an avatar
@@ -15,8 +15,8 @@ pnpm add open-bot-avatar
 Create an empty element with an explicit size, such as a 96 × 96 pixel div with `id="bot"`. `mountAvatar` fills that element.
 
 ```ts
-import { getExample } from "open-bot-avatar";
-import { mountAvatar } from "open-bot-avatar/dom";
+import { getExample } from "moodbots";
+import { mountAvatar } from "moodbots/dom";
 
 const avatar = mountAvatar(document.querySelector("#bot")!, {
   definition: getExample("mug")!,
@@ -95,7 +95,7 @@ The six names are one vocabulary. If your bot has a status they don't cover, pas
 > **Experimental.** States and marks of your own are written against the renderer's own model of a pose (`Pose`, `StateContext`, `MarkPart`). Fields of these may be renamed or removed in a minor release while the API settles. The six names are stable.
 
 ```ts
-import type { AvatarMark, AvatarStateDefinition } from "open-bot-avatar";
+import type { AvatarMark, AvatarStateDefinition } from "moodbots";
 
 // A mark is an id and the outlines it is made of, placed from the mark's center.
 // This one is a question mark: a hook over a dot, sized in `unit`.
@@ -173,7 +173,7 @@ A definition works wherever a state does: `mountAvatar`, `update`, the render fu
 To show the statuses of an agent protocol, map each status to a state in your own code:
 
 ```ts
-import type { AvatarOptions } from "open-bot-avatar/dom";
+import type { AvatarOptions } from "moodbots/dom";
 
 // The task states of the Model Context Protocol.
 const states: Record<string, AvatarOptions["state"]> = {
@@ -187,19 +187,19 @@ const states: Record<string, AvatarOptions["state"]> = {
 
 ### Materials
 
-A material is the body's finish. There are three. The [documentation](https://dominikscholz.github.io/open-bot-avatar/#/docs) shows them live.
+A material is the body's finish. There are three. The site (`pnpm dev`) shows them live.
 
 | Material | Import | Look |
 | --- | --- | --- |
 | `"flat"` | Built in. Nothing to import. | Solid color. The default. |
-| `fluffy` | `import { fluffy } from "open-bot-avatar/materials/fluffy"` | A coat of fur with the eyes set into it. |
-| `glass` | `import { glass } from "open-bot-avatar/materials/glass"` | Tinted glass with reflections and refraction inside the body. It does not refract the page behind the avatar. |
+| `fluffy` | `import { fluffy } from "moodbots/materials/fluffy"` | A coat of fur with the eyes set into it. |
+| `glass` | `import { glass } from "moodbots/materials/glass"` | Tinted glass with reflections and refraction inside the body. It does not refract the page behind the avatar. |
 
 Mounting ships the flat renderer only. A material is a value you import and pass as `material`, so a bundler leaves out the ones you don't use:
 
 ```ts
-import { mountAvatar } from "open-bot-avatar/dom";
-import { glass } from "open-bot-avatar/materials/glass";
+import { mountAvatar } from "moodbots/dom";
+import { glass } from "moodbots/materials/glass";
 
 const avatar = mountAvatar(element, { definition, material: glass });
 avatar.update({ material: "flat" });
@@ -209,9 +209,9 @@ avatar.update({ material: "flat" });
 - Importing a material does not create a WebGL context; its first draw does.
 - With `still: true`, a material paints one canvas instead of an SVG.
 - A material is a value, not a name. `material: "fluffy"`, as it was written before, draws flat and logs one warning that names the import. Keep names in storage and links, and map them to the imported values where you render.
-- The `AvatarMaterial` type is exported by `open-bot-avatar/dom`, not by `open-bot-avatar`.
+- The `AvatarMaterial` type is exported by `moodbots/dom`, not by `moodbots`.
 
-> **Experimental.** Writing a material of your own is not settled. A material is a `CanvasMaterial` (exported by `open-bot-avatar/dom`): `render` draws one shape, the body or one part of a mark, to a canvas image, or returns `null` to have it drawn flat, and `margin` reserves room outside the projected body. `render` is given the renderer's own model of the shape and the view, which are not public yet, so this interface may change in a minor release. Pass the same material object on every update, and return from `render` synchronously. `fluffy` and `glass` as values to pass are stable.
+> **Experimental.** Writing a material of your own is not settled. A material is a `CanvasMaterial` (exported by `moodbots/dom`): `render` draws one shape, the body or one part of a mark, to a canvas image, or returns `null` to have it drawn flat, and `margin` reserves room outside the projected body. `render` is given the renderer's own model of the shape and the view, which are not public yet, so this interface may change in a minor release. Pass the same material object on every update, and return from `render` synchronously. `fluffy` and `glass` as values to pass are stable.
 
 ## React
 
@@ -219,9 +219,9 @@ There is no separate React package. Copy this component to mount on setup, updat
 
 ```tsx
 import { useEffect, useRef } from "react";
-import { mountAvatar, type AvatarOptions, type MountedAvatar } from "open-bot-avatar/dom";
+import { mountAvatar, type AvatarOptions, type MountedAvatar } from "moodbots/dom";
 
-export function BotAvatar({ size = 96, ...options }: AvatarOptions & { size?: number }) {
+export function Moodbot({ size = 96, ...options }: AvatarOptions & { size?: number }) {
   const host = useRef<HTMLDivElement>(null);
   const avatar = useRef<MountedAvatar | null>(null);
   useEffect(() => {
@@ -240,7 +240,7 @@ export function BotAvatar({ size = 96, ...options }: AvatarOptions & { size?: nu
 `renderAvatarSvg` returns a standalone SVG string. `avatarFrame` returns paths, transforms and eye shapes in back-to-front drawing order for custom renderers. Neither needs a DOM.
 
 ```ts
-import { avatarFrame, renderAvatarSvg, validateAvatar } from "open-bot-avatar";
+import { avatarFrame, renderAvatarSvg, validateAvatar } from "moodbots";
 
 // text is a JSON string. JSON.parse throws if its syntax is invalid.
 const result = validateAvatar(JSON.parse(text));
@@ -283,14 +283,14 @@ Parse JSON text first, then call `validateAvatar` before rendering imported defi
 
 ## Make an avatar
 
-In the [editor](https://dominikscholz.github.io/open-bot-avatar/), describe an avatar in Generate. Copy the prompt into a chat model or open it in an agent app. The editor does not run a model. Paste the returned JSON into Import or drop a JSON file. Import validates it before adding it. If validation fails, use the repair prompt to request a correction.
+In the editor (`pnpm dev`), describe an avatar in Generate. Copy the prompt into a chat model or open it in an agent app. The editor does not run a model. Paste the returned JSON into Import or drop a JSON file. Import validates it before adding it. If validation fails, use the repair prompt to request a correction.
 
-See the [documentation](https://dominikscholz.github.io/open-bot-avatar/#/docs) and [definition contract](https://github.com/dominikscholz/open-bot-avatar/blob/main/docs/avatar-contract.md).
+See the [definition contract](https://github.com/kitze/moodbots/blob/main/docs/avatar-contract.md).
 
 ## Other exports
 
 - `examples` and `getExample(id)` provide built-in definitions.
-- `gallery`, `getGalleryAvatar(id)` and `avatarColors` (a suggested body color per id, the built-in ones included) come from `open-bot-avatar/gallery`: 116 more definitions, apart so a bundle without them stays small.
+- `gallery`, `getGalleryAvatar(id)` and `avatarColors` (a suggested body color per id, the built-in ones included) come from `moodbots/gallery`: 116 more definitions, apart so a bundle without them stays small.
 - `renderAvatarScene` and `sceneFrame` provide CSS 3D scene markup and per-frame transforms, at one compositor layer per visible slice; `mountAvatar` uses them with `renderer: "scene"`.
 - `computePose`, `createAnimator` and `pointerGaze` support custom animation hosts.
 

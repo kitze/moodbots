@@ -1,4 +1,4 @@
-import type { AvatarDefinition } from "open-bot-avatar";
+import type { AvatarDefinition } from "moodbots";
 
 /** The project's logo: an amber cat. scripts/icons.ts renders the favicon and README icon from it. */
 export const LOGO: AvatarDefinition = {

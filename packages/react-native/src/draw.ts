@@ -2,8 +2,8 @@
  * Draws the core's frames with Skia. Nothing here touches React Native, so the same code runs on
  * CanvasKit in Node for the parity check (tools/parity).
  */
-import type { AvatarFrame, Matrix } from 'open-bot-avatar';
-import { ribbonPointsOf } from 'open-bot-avatar';
+import type { AvatarFrame, Matrix } from 'moodbots';
+import { ribbonPointsOf } from 'moodbots';
 import type { FillType, PaintStyle, SkCanvas, SkColor, SkPaint, SkPath, Skia as SkiaValue, StrokeCap, TileMode } from '@shopify/react-native-skia';
 
 type Skia = typeof SkiaValue;

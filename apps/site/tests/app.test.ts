@@ -11,7 +11,7 @@ const studio = vi.hoisted(() => {
 });
 vi.mock("../src/Studio", () => studio.promise);
 vi.mock("../src/Docs", () => ({ Docs: () => createElement("main", null, "Docs loaded") }));
-vi.mock("../src/BotAvatar", () => ({ BotAvatar: () => null }));
+vi.mock("../src/Moodbot", () => ({ Moodbot: () => null }));
 vi.mock("../src/contributorData", () => ({ CONTRIBUTORS: [], pictureAt: () => "" }));
 
 it("keeps navigation during loading and failure, and can navigate away and back", async () => {

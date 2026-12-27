@@ -1,8 +1,9 @@
 import { Component, lazy, Suspense, type ReactNode } from "react";
-import { BotAvatar } from "./BotAvatar";
+import { Moodbot } from "./Moodbot";
 import { CONTRIBUTORS, pictureAt } from "./contributorData";
 import { topOthers } from "./contributors";
-import { REPO, SPONSOR, href, useRoute, type Route } from "./route";
+import { SponsorPill, Sponsors } from "./Sponsors";
+import { ORIGINAL, REPO, SPONSOR, href, useRoute, type Route } from "./route";
 import { useStoredState } from "./studio/hooks";
 import { DEFAULT_LOOK, reviveLook } from "./studio/look";
 import { LOGO, LOGO_COLOR } from "./logo";
@@ -19,14 +20,15 @@ const NAV: { route: Route; label: string }[] = [
 
 export function App() {
   const route = useRoute();
-  const [look, setLook] = useStoredState("open-bot-avatar:look", DEFAULT_LOOK, reviveLook);
+  const [look, setLook] = useStoredState("moodbots:look", DEFAULT_LOOK, reviveLook);
   return (
     <div className={`avatar-studio route-${route}`}>
       <header className="site-top">
-        <a className="brand" href={href.studio} aria-label="Open Bot Avatar, home">
-          <BotAvatar className="avatar-view brand-avatar" definition={LOGO} color={LOGO_COLOR} followPointer label="" />
-          <span className="brand-name">Open Bot Avatar</span>
+        <a className="brand" href={href.studio} aria-label="Moodbots, home">
+          <Moodbot className="avatar-view brand-avatar" definition={LOGO} color={LOGO_COLOR} followPointer label="" />
+          <span className="brand-name">Moodbots</span>
         </a>
+        <SponsorPill />
         <nav className="site-nav" aria-label="Site">
           {NAV.map((n) => (
             <a key={n.route} href={href[n.route]} aria-current={route === n.route ? "page" : undefined}>
@@ -52,6 +54,7 @@ export function App() {
           {route === "studio" ? <Studio look={look} setLook={setLook} /> : route === "docs" ? <Docs material={look.material} /> : <Contributors />}
         </Suspense>
       </PageErrorBoundary>
+      {route === "studio" ? null : <Sponsors />}
       <Credit />
     </div>
   );
@@ -78,14 +81,18 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { failed: boo
   }
 }
 
-/** Who made it: the author, and the faces of the three people who added the most, which lead to everyone. */
+/** Who made it, the project it is based on, and the faces of the three people who added the most, which lead to everyone. */
 function Credit() {
   const others = topOthers(CONTRIBUTORS, 3);
   return (
     <div className="credit">
       <span>by</span>
-      <a href="https://x.com/dom_scholz" target="_blank" rel="noopener">
-        @dom_scholz
+      <a href="https://x.com/thekitze" target="_blank" rel="noopener">
+        @thekitze
+      </a>
+      <span>based on</span>
+      <a href={ORIGINAL} target="_blank" rel="noopener">
+        Open Bot Avatar by @DominikScholz
       </a>
       {others.length > 0 ? (
         <>

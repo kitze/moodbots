@@ -627,7 +627,7 @@ export function renderGlass(shape: GlassShape, view: ViewBasis, look: GlassLook,
         requestFrame();
       });
     } catch (error) {
-      console.warn('open-bot-avatar: glass is unavailable, drawing flat', error);
+      console.warn('moodbots: glass is unavailable, drawing flat', error);
     }
   }
   return renderer?.(shape, view, look, scale) ?? null;

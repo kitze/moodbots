@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { examples, validateAvatar } from "open-bot-avatar";
+import { examples, validateAvatar } from "moodbots";
 import { AVATAR_SYSTEM_PROMPT, buildBrief, buildRepairBrief } from "../src/studio/brief.ts";
 import { extractJson, parseImport } from "../src/studio/parseImport.ts";
 import { readShare, shareLink } from "../src/studio/share.ts";
@@ -63,7 +63,7 @@ describe("parseImport", () => {
 });
 
 describe("briefs", () => {
-  const AT = "https://example.github.io/open-bot-avatar/prompt.md";
+  const AT = "https://example.github.io/moodbots/prompt.md";
 
   it("copies the full self-contained design prompt plus the verbatim description", () => {
     const brief = buildBrief("  a kettlebell for my gym coach,\nhandle on top  ", AT).full;

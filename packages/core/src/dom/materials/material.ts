@@ -45,7 +45,7 @@ export interface CanvasMaterial {
 export type AvatarMaterial = 'flat' | CanvasMaterial;
 
 /** Where each built-in material is imported from, for a host that still passes its name. */
-const ENTRIES: Record<string, string> = { fluffy: 'open-bot-avatar/materials/fluffy', glass: 'open-bot-avatar/materials/glass' };
+const ENTRIES: Record<string, string> = { fluffy: 'moodbots/materials/fluffy', glass: 'moodbots/materials/glass' };
 const warned = new Set<string>();
 
 /**
@@ -61,8 +61,8 @@ export function canvasMaterialOf(material: unknown): CanvasMaterial | null {
     warned.add(name);
     const entry = typeof material === 'string' ? ENTRIES[material] : undefined;
     console.warn(
-      `open-bot-avatar: material ${name} is not a material, drawing flat. ` +
-        (entry ? `Import { ${material} } from "${entry}" and pass it as \`material\`.` : 'Pass "flat" or an imported material, such as { fluffy } from "open-bot-avatar/materials/fluffy".'),
+      `moodbots: material ${name} is not a material, drawing flat. ` +
+        (entry ? `Import { ${material} } from "${entry}" and pass it as \`material\`.` : 'Pass "flat" or an imported material, such as { fluffy } from "moodbots/materials/fluffy".'),
     );
   }
   return null;

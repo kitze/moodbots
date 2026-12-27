@@ -28,15 +28,14 @@ const AVATARS = [
 ];
 
 const logo = renderAvatarSvg(LOGO, { color: LOGO_COLOR, size: 104, reducedMotion: true })
-  .replace('<svg ', `<svg x="${num(M - 10)}" y="104" `)
+  .replace('<svg ', `<svg x="${num(M - 10)}" y="162" `)
   .replace(/<title>.*?<\/title>/, '');
 const TITLE = 110;
-const titleY = 296; // first baseline
+const titleY = 354; // baseline
 const words = [
-  textPath(BOLD, 'Open Bot', M, titleY, TITLE, TEXT, -0.03),
-  textPath(BOLD, 'Avatar', M, titleY + TITLE, TITLE, TEXT, -0.03),
-  textPath(REGULAR, 'A JSON spec and renderer for', M, titleY + TITLE + 74, 32, MUTED),
-  textPath(REGULAR, 'interactive agent avatars. MIT.', M, titleY + TITLE + 118, 32, MUTED),
+  textPath(BOLD, 'Moodbots', M, titleY, TITLE, TEXT, -0.03),
+  textPath(REGULAR, 'Living avatars for', M, titleY + 74, 32, MUTED),
+  textPath(REGULAR, 'bots and agents', M, titleY + 118, 32, MUTED),
 ];
 
 const svg =

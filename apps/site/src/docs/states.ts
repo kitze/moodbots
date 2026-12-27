@@ -1,4 +1,4 @@
-import type { AvatarMark, AvatarStateDefinition } from "open-bot-avatar";
+import type { AvatarMark, AvatarStateDefinition } from "moodbots";
 
 // A mark is an id and the outlines it is made of, placed from the mark's center.
 // This one is a question mark: a hook over a dot, sized in `unit`.

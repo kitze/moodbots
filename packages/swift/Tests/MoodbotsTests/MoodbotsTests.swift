@@ -1,7 +1,7 @@
 import XCTest
-@testable import BotAvatarKit
+@testable import Moodbots
 
-final class BotAvatarKitTests: XCTestCase {
+final class MoodbotsTests: XCTestCase {
     private let lane = Lane.stills
 
     private func still(_ json: String) throws -> Frame {
@@ -163,7 +163,7 @@ final class BotAvatarKitTests: XCTestCase {
         for state in [AvatarState.idle, .cheering] {
             var options = AvatarOptions(.cat)
             options.state = state
-            let side = 200, view = BotAvatarView(options), engine = Engine()
+            let side = 200, view = MoodbotView(options), engine = Engine()
             view.frame = CGRect(x: 0, y: 0, width: side, height: side)
             let handle = Clock.Handle(), given = options.engine(size: 200, reducedMotion: false)
             var time = 0.0

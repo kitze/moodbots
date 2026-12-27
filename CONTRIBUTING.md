@@ -1,6 +1,6 @@
 # Contributing
 
-Open Bot Avatar is open source, and contributions are welcome. They are MIT licensed, like the rest of the repository.
+Moodbots is open source, and contributions are welcome. They are MIT licensed, like the rest of the repository.
 
 ## What to send
 
@@ -42,11 +42,11 @@ Say what you changed, how you checked it and what you saw. "Tests pass" is not e
 
 A change you can see needs a screenshot, or a short video when it is about motion. Upload them to the pull request. Do not commit them.
 
-### Checks and changesets
+### Checks
 
 Run `pnpm check` before you open the pull request. CI runs the same typecheck, tests and build.
 
-A change to the published package (`packages/core`, its README included) needs a changeset: run `pnpm changeset` and commit the file it writes. A change to the site, the gallery or the docs alone needs none.
+A change to the published package needs a line in [CHANGELOG.md](CHANGELOG.md). After a change to the engine or the gallery, run `pnpm --filter moodbots-swift-engine build`, which updates the Swift package.
 
 ## Setup
 

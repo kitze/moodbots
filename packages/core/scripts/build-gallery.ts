@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Write src/gallery.ts, the package's `open-bot-avatar/gallery` entry, from the repo's gallery/
+ * Write src/gallery.ts, the package's `moodbots/gallery` entry, from the repo's gallery/
  * folder. Run it after adding or editing a gallery avatar (a test compares the two):
  *
  *   node packages/core/scripts/build-gallery.ts

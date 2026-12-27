@@ -28,9 +28,9 @@ const AVATARS = [
 
 const TX = 72;
 const words = [
-  textPath(BOLD, 'Open Bot Avatar', TX, 186, 64, TEXT, -0.025),
-  textPath(REGULAR, 'A JSON spec and renderer for', TX + 2, 232, 24, MUTED),
-  textPath(REGULAR, 'interactive agent avatars', TX + 2, 264, 24, MUTED),
+  textPath(BOLD, 'Moodbots', TX, 186, 64, TEXT, -0.025),
+  textPath(REGULAR, 'Living avatars for', TX + 2, 232, 24, MUTED),
+  textPath(REGULAR, 'bots and agents', TX + 2, 264, 24, MUTED),
 ];
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">

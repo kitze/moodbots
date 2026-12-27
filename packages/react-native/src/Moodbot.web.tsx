@@ -1,10 +1,10 @@
-import { mountAvatar, type MountedAvatar } from 'open-bot-avatar/dom';
+import { mountAvatar, type MountedAvatar } from 'moodbots/dom';
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
-import { colorOf, definitionOf, type BotAvatarProps } from './options';
+import { colorOf, definitionOf, type MoodbotProps } from './options';
 
 /** In a browser the web renderer itself draws the avatar, without Skia. */
-export function BotAvatar({ avatar, size = 96, paused = false, style, lookAt, color, ...rest }: BotAvatarProps) {
+export function Moodbot({ avatar, size = 96, paused = false, style, lookAt, color, ...rest }: MoodbotProps) {
   const host = useRef<ComponentRef<typeof View>>(null);
   const mounted = useRef<MountedAvatar>(null);
   const definition = definitionOf(avatar);

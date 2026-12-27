@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "Bot Avatar",
-    "slug": "bot-avatar-example",
+    "name": "Moodbots",
+    "slug": "moodbots-example",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "ios": { "supportsTablet": true, "bundleIdentifier": "casa.kitze.bot-avatar-expo" },
-    "android": { "package": "casa.kitze.botavatarexpo" },
+    "ios": { "supportsTablet": true, "bundleIdentifier": "io.kitze.moodbots.expo" },
+    "android": { "package": "io.kitze.moodbots.expo" },
     "web": { "favicon": "./assets/favicon.png" },
     "experiments": { "tsconfigPaths": false }
   }

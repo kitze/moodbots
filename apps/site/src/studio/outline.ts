@@ -1,4 +1,4 @@
-import { renderAvatarSvg, type AvatarDefinition } from "open-bot-avatar";
+import { renderAvatarSvg, type AvatarDefinition } from "moodbots";
 
 /** Gap between silhouette and ring, and the ring's width, in viewBox units (a thumbnail is ~50-65px for 100 units). */
 const GAP = 7;

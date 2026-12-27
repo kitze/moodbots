@@ -2,21 +2,21 @@
 import PackageDescription
 
 let package = Package(
-    name: "BotAvatarKit",
+    name: "Moodbots",
     platforms: [.iOS(.v16), .macOS(.v14)],
     products: [
-        .library(name: "BotAvatarKit", targets: ["BotAvatarKit"]),
+        .library(name: "Moodbots", targets: ["Moodbots"]),
     ],
     targets: [
         .target(
-            name: "BotAvatarKit",
-            path: "packages/swift/Sources/BotAvatarKit",
+            name: "Moodbots",
+            path: "packages/swift/Sources/Moodbots",
             resources: [.process("Resources/engine.js")]
         ),
         .testTarget(
-            name: "BotAvatarKitTests",
-            dependencies: ["BotAvatarKit"],
-            path: "packages/swift/Tests/BotAvatarKitTests"
+            name: "MoodbotsTests",
+            dependencies: ["Moodbots"],
+            path: "packages/swift/Tests/MoodbotsTests"
         ),
     ]
 )

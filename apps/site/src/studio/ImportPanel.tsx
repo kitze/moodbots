@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type DragEvent } from "react";
-import type { AvatarDefinition } from "open-bot-avatar";
+import type { AvatarDefinition } from "moodbots";
 import { PromptActions } from "./PromptActions";
 import { buildRepairBrief } from "./brief";
 import { copyText } from "./files";

@@ -1,5 +1,5 @@
 // Browser entry for bake-thumbnails.mjs. Each cell has the same 100-unit frame as its selection ring.
-import { examples } from 'open-bot-avatar';
+import { examples } from 'moodbots';
 import { liveFrame } from '../../../packages/core/src/render.ts';
 import { mountCanvas, paintCanvas } from '../../../packages/core/src/dom/paint.ts';
 import { fluffy } from '../../../packages/core/src/dom/materials/fluffy.ts';

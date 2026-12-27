@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import type { AvatarDefinition } from "open-bot-avatar";
+import type { AvatarDefinition } from "moodbots";
 import { AvatarThumbnail } from "./AvatarThumbnail";
 import { PALETTE, colorOf, defaultColor, type LookState } from "./look";
 import { outlineSvg } from "./outline";

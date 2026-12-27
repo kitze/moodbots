@@ -6,6 +6,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "open-bot-avatar": "workspace:^"
+    "moodbots": "workspace:^"
   }
 }

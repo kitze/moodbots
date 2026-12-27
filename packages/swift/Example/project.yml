@@ -1,22 +1,22 @@
-name: BotAvatarExample
+name: MoodbotsExample
 options:
-  bundleIdPrefix: casa.kitze
+  bundleIdPrefix: io.kitze
   createIntermediateGroups: true
 packages:
-  BotAvatarKit:
+  Moodbots:
     path: ../../..
 targets:
-  BotAvatarExample:
+  MoodbotsExample:
     type: application
     supportedDestinations: [iOS, macOS]
     deploymentTarget: { iOS: "16.0", macOS: "14.0" }
     sources: [Sources]
     dependencies:
-      - package: BotAvatarKit
+      - package: Moodbots
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: casa.kitze.bot-avatar-example
+      PRODUCT_BUNDLE_IDENTIFIER: io.kitze.moodbots.example
       GENERATE_INFOPLIST_FILE: YES
       INFOPLIST_KEY_UILaunchScreen_Generation: YES
-      INFOPLIST_KEY_CFBundleDisplayName: Bot Avatar
+      INFOPLIST_KEY_CFBundleDisplayName: Moodbots
       CODE_SIGN_IDENTITY: "-"
       SWIFT_VERSION: "5.0"

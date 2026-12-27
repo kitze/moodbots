@@ -21,11 +21,11 @@ const CONTRIBUTORS = 'virtual:contributors';
 let contributors: Promise<string> | undefined;
 function contributorsNow(): Promise<string> {
   contributors ??= (async () => {
-    const repository = process.env.GITHUB_REPOSITORY || 'DominikScholz/open-bot-avatar';
+    const repository = process.env.GITHUB_REPOSITORY || 'kitze/moodbots';
     const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
     try {
       const response = await fetch(`https://api.github.com/repos/${repository}/contributors?per_page=100`, {
-        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'open-bot-avatar-site', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'moodbots-site', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         signal: AbortSignal.timeout(8000),
       });
       if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
@@ -41,9 +41,9 @@ function contributorsNow(): Promise<string> {
   return contributors;
 }
 
-// Served from https://<user>.github.io/open-bot-avatar/ on GitHub Pages; override with BASE=/ for other hosts.
+// Served from https://<user>.github.io/moodbots/ on GitHub Pages; override with BASE=/ for other hosts.
 export default defineConfig({
-  base: process.env.BASE ?? '/open-bot-avatar/',
+  base: process.env.BASE ?? '/moodbots/',
   plugins: [
     react(),
     {
@@ -75,5 +75,5 @@ export default defineConfig({
       },
     },
   ],
-  resolve: { conditions: ['open-bot-avatar/source'] },
+  resolve: { conditions: ['moodbots/source'] },
 });

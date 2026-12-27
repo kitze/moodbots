@@ -11,7 +11,7 @@ public typealias PlatformView = NSView
 /// A live avatar as a UIView or NSView. It fills the largest square in its bounds, and its props
 /// reach up to about a quarter of that outside, so don't clip it to its bounds.
 @MainActor
-public final class BotAvatarView: PlatformView {
+public final class MoodbotView: PlatformView {
     /// Everything about how it is drawn. Changes show with the next frame.
     public var options: AvatarOptions {
         didSet {
@@ -45,7 +45,7 @@ public final class BotAvatarView: PlatformView {
         backgroundColor = .clear
         layer.addSublayer(picture)
         if #available(iOS 17, *) {
-            registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitDisplayScale.self]) { (view: BotAvatarView, _) in view.setNeedsFrame() }
+            registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitDisplayScale.self]) { (view: MoodbotView, _) in view.setNeedsFrame() }
         }
         let motion = UIAccessibility.reduceMotionStatusDidChangeNotification, center = NotificationCenter.default
         center.addObserver(self, selector: #selector(setNeedsFrame), name: UIApplication.willEnterForegroundNotification, object: nil)
@@ -66,7 +66,7 @@ public final class BotAvatarView: PlatformView {
     }
 
     @available(*, unavailable)
-    required init?(coder: NSCoder) { fatalError("BotAvatarView is not made in Interface Builder") }
+    required init?(coder: NSCoder) { fatalError("MoodbotView is not made in Interface Builder") }
 
     @objc private func setNeedsFrame() {
         changed = true

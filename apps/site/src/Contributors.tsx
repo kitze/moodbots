@@ -7,7 +7,7 @@ export function Contributors() {
     <main className="page contributors">
       <section className="page-head">
         <h1>Contributors</h1>
-        <p className="lead">Open Bot Avatar is open source. These are the people who built it.</p>
+        <p className="lead">Moodbots is open source. These are the people who built it and the project it is based on.</p>
       </section>
 
       {CONTRIBUTORS.length === 0 ? (

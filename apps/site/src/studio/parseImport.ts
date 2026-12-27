@@ -1,4 +1,4 @@
-import { validateAvatar, type AvatarDefinition } from "open-bot-avatar";
+import { validateAvatar, type AvatarDefinition } from "moodbots";
 
 export type ImportResult =
   | {

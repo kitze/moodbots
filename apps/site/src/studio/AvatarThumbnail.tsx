@@ -1,6 +1,6 @@
 import type { MaterialName } from "./look";
-import type { AvatarDefinition } from "open-bot-avatar";
-import { BotAvatar } from "../BotAvatar";
+import type { AvatarDefinition } from "moodbots";
+import { Moodbot } from "../Moodbot";
 import { thumbnailKey, THUMB_LOOK, THUMB_VIEW } from "./outline";
 import keys from "./fluffy-thumbnails.json";
 import atlas from "./fluffy-thumbnails.webp";
@@ -18,7 +18,7 @@ const side = Math.ceil(Math.sqrt(keys.length));
 export function AvatarThumbnail({ definition, color, material }: { definition: AvatarDefinition; color: string; material: MaterialName }) {
   const cell = material === "fluffy" ? cells.get(thumbnailKey(definition, color)) : undefined;
   if (cell === undefined) {
-    return <BotAvatar className="avatar-view" definition={definition} color={color} material={material} still view={THUMB_VIEW} lookAt={THUMB_LOOK} label="" />;
+    return <Moodbot className="avatar-view" definition={definition} color={color} material={material} still view={THUMB_VIEW} lookAt={THUMB_LOOK} label="" />;
   }
   // Background positions in percent run from the first cell (0%) to the last (100%).
   const step = 100 / Math.max(1, side - 1);

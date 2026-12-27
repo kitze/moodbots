@@ -10,7 +10,7 @@ export const AVATAR_SYSTEM_PROMPT = SYSTEM_PROMPT.trim();
 /** The site also serves the design prompt as this file (vite.config.ts), so short prompts can link to it. */
 export const PROMPT_FILE = "prompt.md";
 
-/** Where this site serves the design prompt, e.g. https://<user>.github.io/open-bot-avatar/prompt.md. */
+/** Where this site serves the design prompt, e.g. https://<user>.github.io/moodbots/prompt.md. */
 export function promptUrl(): string {
   return new URL(`${import.meta.env.BASE_URL}${PROMPT_FILE}`, window.location.origin).href;
 }
@@ -28,7 +28,7 @@ function compose(task: string[], url: string): Brief {
   return {
     full: [AVATAR_SYSTEM_PROMPT, "", "---", "", ...task].join("\n"),
     linked: [
-      `Fetch the Open Bot Avatar design prompt at ${url} and follow it exactly: it defines the JSON schema, the geometry rules and the proportions.`,
+      `Fetch the Moodbots design prompt at ${url} and follow it exactly: it defines the JSON schema, the geometry rules and the proportions.`,
       "",
       ...task,
     ].join("\n"),

@@ -1,15 +1,17 @@
-# Bot avatars for React Native and Expo
+# Moodbots for React Native and Expo
 
 The web's engine, drawn with [React Native Skia](https://shopify.github.io/react-native-skia/). It
 works in Expo Go, which has Skia built in. In a browser it uses the web renderer and no Skia.
 
 ```sh
-npx expo install @shopify/react-native-skia
+npx expo install moodbots @shopify/react-native-skia
 ```
 
 ```tsx
-<BotAvatar avatar="cat" state="debugging" size={96} />
-<BotAvatar avatar={myDefinition} state={busy ? 'working' : 'idle'} mood="happy" color="#1f7cf2" />
+import { Moodbot } from 'moodbots/react-native';
+
+<Moodbot avatar="cat" state="debugging" size={96} />
+<Moodbot avatar={myDefinition} state={busy ? 'working' : 'idle'} mood="happy" color="#1f7cf2" />
 ```
 
 - `avatars` has every built-in avatar, `STATES` and `EXPRESSION_GROUPS` every state. A change of state eases by itself.
@@ -23,5 +25,5 @@ there, so a page of many different shapes fills in one by one, and holds up othe
 Why Skia rather than react-native-svg: an avatar is 20 to 90 paths that all move each frame. In Skia
 that is one picture handed to one view; in SVG it is as many native views, updated through React.
 
-`example/` is an Expo app: build the core (`pnpm --filter open-bot-avatar build`), then `npm install`
+`example/` is an Expo app: build the core (`pnpm build:package`), then `npm install`
 and `npx expo start` in it. `npm run typecheck` there checks this package too.

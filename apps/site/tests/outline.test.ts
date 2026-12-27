@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { examples, renderAvatarSvg, type AvatarDefinition } from 'open-bot-avatar';
+import { examples, renderAvatarSvg, type AvatarDefinition } from 'moodbots';
 import { THUMB_LOOK, THUMB_VIEW, outlineSvg } from '../src/studio/outline.ts';
 
 const count = (s: string, re: RegExp) => s.match(re)?.length ?? 0;

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { renderAvatarSvg } from "open-bot-avatar";
+import { renderAvatarSvg } from "moodbots";
 import type { LibraryEntry } from "./BotPanel";
 import { copyText, downloadText } from "./files";
 import { useFlash } from "./hooks";

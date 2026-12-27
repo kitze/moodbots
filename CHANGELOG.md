@@ -1,4 +1,16 @@
-# open-bot-avatar
+# moodbots
+
+## 0.6.0
+
+The first release as `moodbots`. Up to 0.5.2 this was [open-bot-avatar](https://github.com/DominikScholz/open-bot-avatar), and the entries below are its own. To move, replace `open-bot-avatar` with `moodbots` in your imports.
+
+- 100 more avatars, and the gallery ships with the package: `gallery`, `getGalleryAvatar(id)` and `avatarColors` from `moodbots/gallery`.
+- 58 expressions, as more names for `state`: `coding`, `debugging`, `love`, `furious`, `sleeping` and so on. `EXPRESSIONS`, `EXPRESSION_GROUPS` and `isExpression` list and test them. `STATES` still lists the six states; `AvatarCoreState` is their type. Frames of an expression have shapes of a new kind, `emote`: a renderer of your own needs a case for it.
+- Changes of state shape shift. The body flows into the dots of `thinking` or the exclamation mark of `blocked`, and one expression's props turn into the next one's. With fluffy and glass the body still shrinks into its mark. A change takes 520 ms instead of 420 ms.
+- `moodbots/react-native`: a component for React Native and Expo, drawn with Skia.
+- A Swift package for iOS and macOS, in the same repository.
+- `liveFrame` and `ribbonPointsOf`, for renderers of your own that draw live avatars at a known size.
+- The ghost, the panda and the mug are a soft gray, so they show on white.
 
 ## 0.5.2
 

@@ -40,7 +40,7 @@ export function deepLink(base: string, params: Record<string, string>): string {
   return query === "" ? base : `${base}?${query}`;
 }
 
-const KEY = "open-bot-avatar:agent";
+const KEY = "moodbots:agent";
 const listeners = new Set<() => void>();
 
 function read(): AgentTarget {

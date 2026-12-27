@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type KeyboardEvent, type SetStateAction } from "react";
-import { DEFAULT_COLOR, examples, validateAvatar, type AvatarDefinition } from "open-bot-avatar";
+import { DEFAULT_COLOR, examples, validateAvatar, type AvatarDefinition } from "moodbots";
 import { GALLERY, findGallery } from "./gallery";
 import { Actions } from "./studio/Actions";
 import { BotPanel, type LibraryEntry } from "./studio/BotPanel";
@@ -65,7 +65,7 @@ const FRONT: ViewAngle = { yaw: 0, pitch: 0 };
  * chat model, and the import for what the model returns.
  */
 export function Studio({ look, setLook }: { look: LookState; setLook: Dispatch<SetStateAction<LookState>> }) {
-  const [yoursDefs, setYoursDefs] = useStoredState<AvatarDefinition[]>("open-bot-avatar:yours", [], reviveLibrary);
+  const [yoursDefs, setYoursDefs] = useStoredState<AvatarDefinition[]>("moodbots:yours", [], reviveLibrary);
   const [selectedKey, setSelectedKey] = useState<string>(OPENING);
   const [tab, setTab] = useState<Tab>("bot");
   const [view, setView] = useState<ViewAngle>(FRONT);

@@ -137,14 +137,37 @@
       background: var(--raised);
     }
 
+    /* One sponsor in the header, where there is room for it. */
+    .sponsor-pill {
+      --ksr-font-sans: inherit;
+      --ksr-font-mono: var(--mono);
+    }
+
+    @media (max-width: 999px) {
+      .site-top .sponsor-pill {
+        display: none !important; /* over the component's own inline display */
+      }
+    }
+
+    .page.sponsors {
+      --ksr-font-sans: inherit;
+      --ksr-font-mono: var(--mono);
+      --ksr-slot-border-width: 1px;
+      --ksr-slot-border-color: rgb(255 255 255 / 0.12);
+      padding-top: 0;
+    }
+
     /* The credit, as on t-iv.com: small mono text, faint until hovered. Under the studio in one column. */
     .credit {
       flex: none;
       align-self: center;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
       gap: 7px;
       padding: 2px 8px 10px;
+      white-space: nowrap;
       font: 500 12px/1.2 var(--mono);
       color: var(--muted);
     }

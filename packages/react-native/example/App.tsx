@@ -1,4 +1,4 @@
-import { avatars, BotAvatar, EXPRESSION_GROUPS, STATES, type AvatarState } from '@bot-avatar/react-native';
+import { avatars, Moodbot, EXPRESSION_GROUPS, STATES, type AvatarState } from 'moodbots/react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { FlatList, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, useColorScheme, View } from 'react-native';
@@ -42,7 +42,7 @@ export default function App() {
       <View style={styles.row}>{PAGES.map((p) => pill(p, title(p), p === page, () => setPage(p)))}</View>
       {page === 'states' && (
         <>
-          <BotAvatar avatar={avatar} state={state} mood={mood} size={190} style={styles.stage} />
+          <Moodbot avatar={avatar} state={state} mood={mood} size={190} style={styles.stage} />
           <View style={styles.row}>
             <Text style={{ color: ink }}>Happy</Text>
             <Switch value={happy} onValueChange={setHappy} />
@@ -62,7 +62,7 @@ export default function App() {
           data={avatars} numColumns={4} keyExtractor={(d) => d.id} initialNumToRender={24} contentContainerStyle={styles.gallery}
           renderItem={({ item }) => (
             <Pressable style={styles.cell} onPress={() => { setAvatar(item.id); setPage('states'); }}>
-              <BotAvatar avatar={item} state={state} mood={mood} size={64} label="" />
+              <Moodbot avatar={item} state={state} mood={mood} size={64} label="" />
               <Text numberOfLines={1} style={[styles.name, { color: ink }]}>{item.name}</Text>
             </Pressable>
           )}

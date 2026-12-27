@@ -1,4 +1,4 @@
-import { EXPRESSIONS, STATES, avatarFrame, liveFrame, type AvatarFrame } from 'open-bot-avatar';
+import { EXPRESSIONS, STATES, avatarFrame, liveFrame, type AvatarFrame } from 'moodbots';
 import { describe, expect, it } from 'vitest';
 import { createPainter } from '../src/draw.ts';
 import { MARGIN, avatars, definitionOf } from '../src/options.ts';

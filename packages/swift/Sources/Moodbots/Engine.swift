@@ -11,7 +11,7 @@ final class Lane: @unchecked Sendable {
     /// Made on first use. Use it only on the queue.
     private(set) lazy var engine = Engine()
 
-    init(_ name: String) { queue = DispatchQueue(label: "BotAvatarKit.\(name)", qos: .userInteractive) }
+    init(_ name: String) { queue = DispatchQueue(label: "Moodbots.\(name)", qos: .userInteractive) }
 
     /// For pictures made on request, so they never wait for the live ones.
     static let stills = Lane("stills")
@@ -20,7 +20,7 @@ final class Lane: @unchecked Sendable {
 /// The JavaScript core (Resources/engine.js) in a JavaScriptCore context of its own. It works out
 /// every frame, exactly as on the web.
 final class Engine {
-    static let log = Logger(subsystem: "BotAvatarKit", category: "engine")
+    static let log = Logger(subsystem: "Moodbots", category: "engine")
 
     struct Failure: LocalizedError {
         let errorDescription: String?
@@ -36,13 +36,13 @@ final class Engine {
     init() {
         guard let url = Bundle.module.url(forResource: "engine", withExtension: "js"),
               let source = try? String(contentsOf: url, encoding: .utf8),
-              let context = JSContext() else { fatalError("BotAvatarKit: engine.js is missing from the package") }
-        context.name = "BotAvatarKit"
+              let context = JSContext() else { fatalError("Moodbots: engine.js is missing from the package") }
+        context.name = "Moodbots"
         context.exceptionHandler = { context, error in context?.exception = error }
         context.evaluateScript(source, withSourceURL: url)
-        guard let engine = context.objectForKeyedSubscript("BotAvatarEngine"), engine.isObject,
+        guard let engine = context.objectForKeyedSubscript("MoodbotEngine"), engine.isObject,
               let frame = engine.objectForKeyedSubscript("frame"), frame.isObject else {
-            fatalError("BotAvatarKit: engine.js did not load: \(context.exception?.toString() ?? "unknown error")")
+            fatalError("Moodbots: engine.js did not load: \(context.exception?.toString() ?? "unknown error")")
         }
         self.context = context
         object = JSValueToObject(context.jsGlobalContextRef, engine.jsValueRef, nil)
@@ -53,7 +53,7 @@ final class Engine {
 
     private func call(_ name: String, _ arguments: [Any]) throws -> JSValue {
         context.exception = nil
-        let result = context.objectForKeyedSubscript("BotAvatarEngine").invokeMethod(name, withArguments: arguments)
+        let result = context.objectForKeyedSubscript("MoodbotEngine").invokeMethod(name, withArguments: arguments)
         if let error = context.exception { throw Failure(errorDescription: error.toString()) }
         guard let result else { throw Failure(errorDescription: "\(name) returned nothing") }
         return result

@@ -1,23 +1,23 @@
-<p><img src="assets/banner.png" width="100%" alt="Open Bot Avatar: colorful object avatars with eyes, a row of flat ones over two rows of fluffy ones, such as a ghost, a controller, a sprout, a cat and a mug"></p>
+<p><img src="assets/banner.png" width="100%" alt="Moodbots: colorful object avatars with eyes, a row of flat ones over two rows of fluffy ones, such as a ghost, a controller, a sprout, a cat and a mug"></p>
 
-A JSON spec and renderer for interactive agent avatars.
+Living avatars for bots and agents: 123 shapes, 64 states, and every change between states shape shifts.
 
-- Spec: one SVG path and where the eyes sit ([contract](docs/avatar-contract.md)).
-- Renderer: the `open-bot-avatar` package, no dependencies.
-- [Editor](https://dominikscholz.github.io/open-bot-avatar/): pick, color, generate and import avatars.
+| | |
+| --- | --- |
+| Web | `pnpm add moodbots`, no dependencies |
+| React Native and Expo | [`moodbots/react-native`](packages/react-native/README.md), drawn with Skia |
+| iOS and macOS | [Swift package](packages/swift/README.md) for SwiftUI, UIKit and AppKit |
 
-Open source, MIT licensed. [Docs](https://dominikscholz.github.io/open-bot-avatar/#/docs).
-
-[![Sponsor](https://img.shields.io/github/sponsors/kitze?label=Sponsor&logo=githubsponsors)](https://github.com/sponsors/kitze)
+An avatar is JSON: one SVG path and where the eyes sit ([contract](docs/avatar-contract.md)). One engine works out every frame, so an avatar looks and moves the same on each platform.
 
 ## Make an avatar
 
-In the [editor](https://dominikscholz.github.io/open-bot-avatar/), describe it under Generate, send the prompt to any chat model or agent, and paste the JSON it returns into Import. The prompt is [system-prompt.md](skills/generate-avatar/references/system-prompt.md); agents with skills can use the [generate-avatar skill](skills/generate-avatar/SKILL.md).
+In the editor (`pnpm dev`), describe it under Generate, send the prompt to any chat model or agent, and paste the JSON it returns into Import. The prompt is [system-prompt.md](skills/generate-avatar/references/system-prompt.md); agents with skills can use the [generate-avatar skill](skills/generate-avatar/SKILL.md).
 
 The package ships the gallery too: 116 avatars and a color for each.
 
 ```ts
-import { avatarColors, getGalleryAvatar } from "open-bot-avatar/gallery";
+import { avatarColors, getGalleryAvatar } from "moodbots/gallery";
 
 mountAvatar(element, { definition: getGalleryAvatar("duck")!, color: avatarColors.duck });
 ```
@@ -47,7 +47,7 @@ The volume is inferred from the outline as stacked cross-sections. Live avatars 
 ## Install
 
 ```sh
-pnpm add open-bot-avatar
+pnpm add moodbots
 ```
 
 ## Mount an avatar
@@ -55,8 +55,8 @@ pnpm add open-bot-avatar
 `mountAvatar` fills a square element.
 
 ```ts
-import { getExample } from "open-bot-avatar";
-import { mountAvatar } from "open-bot-avatar/dom";
+import { getExample } from "moodbots";
+import { mountAvatar } from "moodbots/dom";
 
 const avatar = mountAvatar(document.querySelector("#bot")!, {
   definition: getExample("mug")!,
@@ -87,19 +87,19 @@ avatar.destroy();
 
 ## Materials
 
-A material is the body's finish. There are three. The [docs](https://dominikscholz.github.io/open-bot-avatar/#/docs) show them live.
+A material is the body's finish. There are three. They are for the web; React Native and Swift draw flat.
 
 | Material | Import | Look |
 | --- | --- | --- |
 | `"flat"` | Built in. Nothing to import. | Solid color. The default. |
-| `fluffy` | `import { fluffy } from "open-bot-avatar/materials/fluffy"` | A coat of fur with the eyes set into it. |
-| `glass` | `import { glass } from "open-bot-avatar/materials/glass"` | Tinted glass with reflections and refraction inside the body. It does not refract the page behind the avatar. |
+| `fluffy` | `import { fluffy } from "moodbots/materials/fluffy"` | A coat of fur with the eyes set into it. |
+| `glass` | `import { glass } from "moodbots/materials/glass"` | Tinted glass with reflections and refraction inside the body. It does not refract the page behind the avatar. |
 
 Mounting ships the flat renderer only. A material is a value you import and pass as `material`, so a bundler leaves out the ones you don't use:
 
 ```ts
-import { mountAvatar } from "open-bot-avatar/dom";
-import { glass } from "open-bot-avatar/materials/glass";
+import { mountAvatar } from "moodbots/dom";
+import { glass } from "moodbots/materials/glass";
 
 const avatar = mountAvatar(element, { definition, material: glass });
 avatar.update({ material: "flat" });
@@ -118,7 +118,7 @@ More in the [package README](packages/core/README.md#materials).
 If your bot has a status the six states don't cover, pass a definition instead of a name: an `id` and a `pose` function that returns what differs from the resting pose.
 
 ```ts
-import type { AvatarStateDefinition } from "open-bot-avatar";
+import type { AvatarStateDefinition } from "moodbots";
 
 // The body stays: calm as in idle, leaning, with narrowed eyes.
 const listening: AvatarStateDefinition = {
@@ -136,7 +136,7 @@ A pose can also name a mark the body gives way to, as `thinking` and `blocked` d
 `renderAvatarSvg` returns an SVG string; `avatarFrame` returns the same frame as data, for drawing it yourself. Neither needs a DOM.
 
 ```ts
-import { avatarFrame, renderAvatarSvg, validateAvatar } from "open-bot-avatar";
+import { avatarFrame, renderAvatarSvg, validateAvatar } from "moodbots";
 
 const result = validateAvatar(JSON.parse(json));
 if (result.ok) {
@@ -153,9 +153,9 @@ There's no React package; copy this component. Other frameworks work the same wa
 
 ```tsx
 import { useEffect, useRef } from "react";
-import { mountAvatar, type AvatarOptions, type MountedAvatar } from "open-bot-avatar/dom";
+import { mountAvatar, type AvatarOptions, type MountedAvatar } from "moodbots/dom";
 
-export function BotAvatar({ size = 96, ...options }: AvatarOptions & { size?: number }) {
+export function Moodbot({ size = 96, ...options }: AvatarOptions & { size?: number }) {
   const host = useRef<HTMLDivElement>(null);
   const avatar = useRef<MountedAvatar | null>(null);
   useEffect(() => {
@@ -170,12 +170,17 @@ export function BotAvatar({ size = 96, ...options }: AvatarOptions & { size?: nu
 ## Repository layout
 
 ```text
-packages/core/   npm package: engine and browser mount
-apps/site/       editor and documentation (Vite + React)
-gallery/         community avatar definitions
-skills/          design prompt and generation skill
-docs/            definition contract
+packages/core/           engine and browser mount
+packages/react-native/   React Native and Expo component
+packages/swift/          Swift package
+apps/site/               editor and documentation (Vite + React)
+gallery/                 avatar definitions
+skills/                  design prompt and generation skill
+docs/                    definition contract
+tools/parity/            compares the platforms' pixels
 ```
+
+The npm package is the repository's root: `packages/core` and `packages/react-native` ship together.
 
 ## Development
 
@@ -191,10 +196,10 @@ node packages/core/scripts/avatar-validate.ts --strict my-avatar.json --svg my-a
 
 Needs Node 22.18+ and pnpm. Before you open a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Credits
-
-Based on [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) by Dominik Scholz and its contributors, who made the format, the engine and the first avatars.
-
 ## License
 
 [MIT](LICENSE)
+
+## Credits
+
+Moodbots is based on [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) by [Dominik Scholz](https://github.com/DominikScholz) and its contributors, who made the format, the engine, the materials and the first avatars.

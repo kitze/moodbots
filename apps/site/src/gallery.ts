@@ -1,4 +1,4 @@
-import { examples, validateAvatar, type AvatarDefinition } from "open-bot-avatar";
+import { examples, validateAvatar, type AvatarDefinition } from "moodbots";
 
 /**
  * The gallery: every definition in the repo's gallery/ folder, one JSON file each, checked with

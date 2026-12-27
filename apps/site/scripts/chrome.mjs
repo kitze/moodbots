@@ -15,7 +15,7 @@ const site = fileURLToPath(new URL('..', import.meta.url));
  */
 export async function runInChrome(script, input = null, pixelRatio = 1) {
   const result = await build({
-    root: site, configFile: false, logLevel: 'warn', resolve: { conditions: ['open-bot-avatar/source'] },
+    root: site, configFile: false, logLevel: 'warn', resolve: { conditions: ['moodbots/source'] },
     build: { write: false, lib: { entry: join(site, 'scripts', script), formats: ['iife'], name: 'script' } },
   });
   const dir = mkdtempSync(join(tmpdir(), 'avatar-chrome-'));

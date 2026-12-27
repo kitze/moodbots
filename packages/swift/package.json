@@ -1,5 +1,5 @@
 {
-  "name": "bot-avatar-swift-engine",
+  "name": "moodbots-swift-engine",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,7 +7,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "open-bot-avatar": "workspace:^",
+    "moodbots": "workspace:^",
     "rolldown": "^1.2.16"
   }
 }

@@ -5,7 +5,7 @@ import type { MaterialName } from "./look";
  * toggle of faces in the other.
  */
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { EXPRESSION_GROUPS, type AvatarCoreState, type AvatarExpression, type AvatarMood, type AvatarState } from "open-bot-avatar";
+import { EXPRESSION_GROUPS, type AvatarCoreState, type AvatarExpression, type AvatarMood, type AvatarState } from "moodbots";
 import type { Choice } from "./ui";
 
 export const STATES: Choice<AvatarCoreState>[] = [
