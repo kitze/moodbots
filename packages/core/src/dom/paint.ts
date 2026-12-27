@@ -21,6 +21,7 @@ import type { AvatarFrame, EyeMark, FramePath, FrameShape, LiveTransform, Matrix
 import type { AvatarDefinition } from '../types.ts';
 import type { Volume } from '../volume.ts';
 import { eyeBox, paintEye } from './eye.ts';
+import { BETWEEN } from '../effects.ts';
 import { paintMark } from './materials/marks.ts';
 import { canvasMaterialOf, type AvatarMaterial, type CanvasMaterial } from './materials/material.ts';
 
@@ -358,7 +359,7 @@ function paintFrame(
       const section = sections.get(shape.path) as Section;
       if (isMark(shape)) {
         // In the material where it can draw the part, else as a plain fill.
-        if (!finish || !paintMark(finish, ctx, section, scale, fill)) ctx.fill(section.path, section.rule);
+        if (!finish || !paintMark(finish, ctx, section, scale, fill, shape.path.includes(`-${BETWEEN}`))) ctx.fill(section.path, section.rule);
       } else if (!coat) {
         ctx.fill(section.path, section.rule);
       } else if (!coatPainted) {

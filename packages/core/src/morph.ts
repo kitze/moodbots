@@ -93,6 +93,12 @@ function levelFor(values: Float64Array, area: number, reach: number): number {
   return -reach;
 }
 
+function loopArea(loop: Point[]): number {
+  let area = 0;
+  for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) area += loop[j][0] * loop[i][1] - loop[i][0] * loop[j][1];
+  return Math.abs(area) / 2;
+}
+
 /** Loops wound so that the nonzero rule leaves their holes open. */
 function wound(loops: Point[][]): Point[][] {
   if (loops.length < 2) return loops;
@@ -155,9 +161,9 @@ function partDistance(part: MarkPart, c: number, s: number, x: number, y: number
 export function meltPath(body: BodyField, toBody: M, center: Point, marks: readonly { parts: readonly MarkPart[]; weight: number }[]): string {
   const rest = clamp(1 - marks.reduce((sum, m) => sum + m.weight, 0), 0, 1);
   const total = rest + marks.reduce((sum, m) => sum + m.weight, 0);
+  const heaviest = Math.max(rest, ...marks.map((m) => m.weight)) / total;
   const turned = marks.map((m) => ({ weight: m.weight / total, parts: m.parts.map((part) => ({ part, c: Math.cos(part.turn), s: Math.sin(part.turn) })) }));
   const [a, b, c, d, e, f] = toBody, { values } = melt;
-  const heaviest = Math.max(rest, ...marks.map((m) => m.weight)) / total;
   // Soft in between, and as itself at either end. Marks run together while they are only half there.
   const soft = Math.min(1, 2.4 * (1 - heaviest)), blur = 15 * soft;
   // The parts of a mark lie apart, so its area is the sum of theirs.
@@ -182,7 +188,8 @@ export function meltPath(body: BodyField, toBody: M, center: Point, marks: reado
     }
   }
   const level = Math.min(1, 6 * (1 - heaviest)) * levelFor(values, area, 24) + 1.4 * heaviest ** 8;
-  return loopsToPath(wound(contourOutlines(melt, level, 0.12)));
+  const loops = contourOutlines(melt, level, 0.12), sizes = loops.map(loopArea), crumb = Math.max(5, 0.06 * Math.max(...sizes));
+  return loopsToPath(wound(loops.filter((_, i) => sizes[i] > crumb)));
 }
 
 // ---------------------------------------------------------------------------

@@ -42,12 +42,13 @@ describe('marks and states at the edges', () => {
     const bounds = { minX: 10, minY: 10, maxX: 90, maxY: 90 };
     for (const marks of [
       [BANG, DOTS, third].map((mark) => ({ mark, weight: 1 / 3 })),
-      [BANG, DOTS].map((mark) => ({ mark, weight: 0.3 })),
       [BANG, DOTS, third].map((mark) => ({ mark, weight: 0.45 })),
     ]) {
       expect(markParts(bounds, marks, 1, 0, true)).toEqual([]);
       expect(bodyScale(marks)).toBeGreaterThan(0.05);
     }
+    // Two marks that turn into each other weigh as one, so together they already show.
+    expect(markParts(bounds, [BANG, DOTS].map((mark) => ({ mark, weight: 0.3 })), 1, 0, true)).toHaveLength(3);
     // A mark that shows takes the body's place as before.
     expect(bodyScale([{ mark: BANG, weight: 1 }])).toBe(0);
     expect(bodyScale([{ mark: BANG, weight: 0.5 }, { mark: DOTS, weight: 0.5 }])).toBe(0);

@@ -24,7 +24,7 @@ const piece = (id: string, d: string, over: Partial<PropPiece> = {}): PropPiece 
 describe('a body and its marks', () => {
   it('flow into each other in one shape behind the body, in its color, and only on the way', () => {
     for (const def of [cat, ghost]) {
-      for (const [a, b] of [['idle', 'thinking'], ['blocked', 'coding'], ['thinking', 'blocked']] as const) {
+      for (const [a, b] of [['idle', 'thinking'], ['blocked', 'coding']] as const) {
         const shape = melt(between(a, b, 0.5), def);
         expect(shape).toMatchObject({ kind: 'emote', front: false, body: true });
         expect(melt({ state: b, time: 2 }, def)).toBeUndefined();
@@ -36,10 +36,20 @@ describe('a body and its marks', () => {
 
   it('keep their mass on the way: it never thins out to nothing', () => {
     const at = (a: AvatarState, b: AvatarState, t: number) => area((melt(between(a, b, t)) as { d: string }).d);
-    for (const [a, b] of [['idle', 'thinking'], ['thinking', 'blocked']] as const) {
+    for (const [a, b] of [['idle', 'thinking'], ['crying', 'blocked']] as const) {
       const ends = Math.min(at(a, b, 0.02), at(a, b, 0.98));
       for (const t of [0.3, 0.5, 0.7]) expect(at(a, b, t), `${a} ${b} ${t}`).toBeGreaterThan(0.7 * ends);
     }
+  });
+
+  it('turn into each other part by part, and go on into a body from where they are', () => {
+    const marks = (o: RenderOptions) => avatarFrame(cat, o).shapes.filter((s) => s.key.startsWith('mark-'));
+    expect(marks({ state: 'thinking', time: 2 })).toHaveLength(3);
+    expect(marks(between('thinking', 'blocked', 0.5))).toHaveLength(3);
+    expect(melt(between('thinking', 'blocked', 0.5))).toBeUndefined();
+    const half = { from: { state: 'thinking' as const, age: 2 }, t: 0.5 };
+    const on = marks({ state: 'idle', stateAge: 0, time: 2, motionBlend: { from: { state: 'blocked', age: 0.2, blend: half }, t: 0.001 } });
+    marks(between('thinking', 'blocked', 0.5)).forEach((m, i) => m.matrix.forEach((v, k) => expect(on[i].matrix[k]).toBeCloseTo(v, 0)));
   });
 
   it('is in the body\'s color in the scene too, whatever CSS color that is', () => {

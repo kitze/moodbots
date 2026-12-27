@@ -3,7 +3,7 @@
  * thinking or blocked bot turns into (see marks.ts). Pure geometry in viewBox units, from the
  * body's bounds, a seed and the animation clock.
  */
-import { markPartsOf, type Box, type MarkPart, type PoseMark } from './marks.ts';
+import { capsule, markPartsOf, type Box, type MarkPart, type PoseMark } from './marks.ts';
 import { noise } from './motion.ts';
 import type { Bounds, Point } from './path.ts';
 
@@ -389,6 +389,36 @@ function markUnit(b: Bounds): number {
   return clamp(Math.min(b.maxX - b.minX, b.maxY - b.minY), 34, 78);
 }
 
+/** Names the parts of one mark turning into another (see markGroups). */
+export const BETWEEN = 'between';
+
+/**
+ * Two marks of round parts, part way from one to the other, as the parts between: they pair up in
+ * order, so three dots become a bar and a dot. Null where a part is of another shape.
+ */
+function between(a: readonly MarkPart[], b: readonly MarkPart[], t: number): MarkPart[] | null {
+  if (!a.length || !b.length || ![...a, ...b].every((p) => p.round)) return null;
+  const n = Math.max(a.length, b.length), m = (x: number, y: number) => x + (y - x) * t;
+  return Array.from({ length: n }, (_, i) => {
+    const p = a[Math.floor((i * a.length) / n)], q = b[Math.floor((i * b.length) / n)];
+    const w = m(p.box.w * p.scale, q.box.w * q.scale), h = m(p.box.h * p.scale, q.box.h * q.scale);
+    return { shape: `${BETWEEN}${i}`, d: capsule(w, h), box: { x: -w / 2, y: -h / 2, w, h }, x: m(p.x, q.x), y: m(p.y, q.y), turn: m(p.turn, q.turn), scale: 1, round: true };
+  });
+}
+
+/**
+ * The marks of a pose as they stand, full size and measured from the body's centre, with how far
+ * the body has given way to each. Two marks that can turn into each other count as one.
+ */
+export function markGroups(b: Bounds, marks: readonly PoseMark[], seed: number, time: number, still: boolean): { parts: MarkPart[]; weight: number }[] {
+  const ctx = { unit: markUnit(b), time: still ? 0 : time + noise(seed, 9) * 10, still };
+  const groups = marks.map(({ mark, weight }) => ({ parts: markPartsOf(mark.parts(ctx)), weight }));
+  if (groups.length !== 2) return groups;
+  const [p, q] = groups, weight = p.weight + q.weight;
+  const parts = between(p.parts, q.parts, q.weight / weight);
+  return parts ? [{ parts, weight }] : groups;
+}
+
 /**
  * The parts of a pose's marks at one moment, placed on the body. A mark's weight 0..1 is how far
  * the body has given way to it (see Pose): the mark grows in as the body goes, from the body's
@@ -396,11 +426,9 @@ function markUnit(b: Bounds): number {
  */
 export function markParts(b: Bounds, marks: readonly PoseMark[], seed: number, time: number, still: boolean): MarkPart[] {
   const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
-  const ctx = { unit: markUnit(b), time: still ? 0 : time + noise(seed, 9) * 10, still };
-  return marks.flatMap(({ mark, weight }) => {
+  return markGroups(b, marks, seed, time, still).flatMap(({ parts, weight }) => {
     const g = grown(weight);
-    if (!(g > 0)) return [];
-    return markPartsOf(mark.parts(ctx)).map((part) => ({ ...part, x: cx + part.x * g, y: cy + part.y * g, scale: part.scale * g }));
+    return g > 0 ? parts.map((part) => ({ ...part, x: cx + part.x * g, y: cy + part.y * g, scale: part.scale * g })) : [];
   });
 }
 

@@ -84,7 +84,7 @@ A state of your own can use the same parts: `face` shapes each eye (start from `
 
 ### Changes of state
 
-Every change takes about half a second and starts from exactly what is on screen, also when it interrupts another one. Body and eyes move over, the body flows into the dots of `thinking` or the exclamation mark of `blocked` as one shape, and props turn into each other: a pen becomes a hammer, a cape becomes sparkles. With `fluffy` and `glass` the body shrinks into its mark instead. Under reduced motion a change is immediate.
+Every change takes about half a second and starts from exactly what is on screen, also when it interrupts another one. Body and eyes move over, the body flows into the dots of `thinking` or the exclamation mark of `blocked` as one shape, the dots become the exclamation mark, and props turn into each other: a pen becomes a hammer, a cape becomes sparkles. With `fluffy` and `glass` the body shrinks into its mark instead. Under reduced motion a change is immediate.
 
 A renderer of your own needs nothing extra: in a frame these are shapes of kind `emote`, with a new outline each frame. One with `body: true` is part of the body and takes its color.
 

@@ -249,7 +249,7 @@ export const EMOTES = {
   waves: emote('waves', (c) => [0, 1, 2].map((i) => {
     const [x, y] = c.at(-20, 3.4 + 4 * i);
     // They come in from outside.
-    const on = c.still ? 1 : 0.55 + 0.45 * Math.sin(TAU * c.cycle(1.1, i / 3));
+    const on = c.still ? 1 : 0.86 + 0.18 * Math.sin(TAU * c.cycle(1.1, i / 3));
     return { d: bow(1.9, 5 + 2.4 * i, -38, 38, 5, -5 - 2.4 * i, 0), x, y, turn: -0.35, scale: c.k * on, fill: 'accent' };
   })),
   bubble: prop('bubble', -46, 9, (c) => [
@@ -383,7 +383,9 @@ export const EMOTES = {
     const { minX, maxX, minY, maxY } = c.bounds;
     return drift(c, 18, 2.3, (p, i) => {
       const side = noise(97, i), x = minX - 6 + (maxX - minX + 12) * side;
-      return { d: i % 3 ? box(5.4, 3.4, 0.7) : oval(2.2), x: x + 2.5 * Math.sin(TAU * p + i * 2), y: minY - 12 + (maxY - minY + 10) * p, turn: TAU * p * (i % 2 ? 1 : -1) + i, stretch: i % 3 ? Math.max(0.35, Math.abs(Math.cos(TAU * p * 1.5 + i))) : 1, scale: c.k * pop(p), fill: CONFETTI[i % 6], behind: i % 2 === 0 };
+      return { d: i % 3 ? box(5.4, 3.4, 0.7) : oval(2.2), x: x + 2.5 * Math.sin(TAU * p + i * 2), y: minY - 12 + (maxY - minY + 10) * p, turn: TAU * p * (i % 2 ? 1 : -1) + i, stretch: i % 3 ? Math.max(0.35, Math.abs(Math.cos(TAU * p * 1.5 + i))) : 1, scale: c.k * pop(p), fill: CONFETTI[i % 6],
+        // What falls past the face falls behind it.
+        behind: i % 2 === 0 || Math.abs(side - 0.5) < 0.42 };
     });
   }),
   flag: emote('flag', (c) => {

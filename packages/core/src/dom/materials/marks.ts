@@ -27,8 +27,10 @@ interface Sprite { canvas: HTMLCanvasElement; cx: number; cy: number; radius: nu
 const MAX_SPRITES = 32;
 
 /** Paint a part that is a ball or a capsule filling `box`, from the ready model of that aspect. */
-function paintCapsule(material: CanvasMaterial, ctx: CanvasRenderingContext2D, box: FramePath['box'], scale: number, color: string): boolean {
-  const aspect = Math.round((1000 * box.h) / box.w) / 1000;
+function paintCapsule(material: CanvasMaterial, ctx: CanvasRenderingContext2D, box: FramePath['box'], scale: number, color: string, loose = false): boolean {
+  const exact = box.h / box.w;
+  // On the way from one part to another, a few models stretched a little serve every length.
+  const aspect = loose ? Math.round(6 * exact) / 6 : Math.round(1000 * exact) / 1000;
   let model = models.get(aspect);
   if (!model) {
     const halfHeight = RADIUS * aspect;
@@ -43,7 +45,8 @@ function paintCapsule(material: CanvasMaterial, ctx: CanvasRenderingContext2D, b
   const sprite = spriteOf(material, `${aspect}|${color}|${density}`, model, color, density);
   if (!sprite) return false;
   const radius = sprite.radius * unit;
-  ctx.drawImage(sprite.canvas, -radius, -radius, 2 * radius, 2 * radius);
+  const tall = loose ? (radius * exact) / aspect : radius;
+  ctx.drawImage(sprite.canvas, -radius, -tall, 2 * radius, 2 * tall);
   return true;
 }
 
@@ -153,7 +156,7 @@ function paintOutline(material: CanvasMaterial, ctx: CanvasRenderingContext2D, d
  * no image, or the outline can't be built into a volume): the caller fills the part's path.
  */
 export function paintMark(
-  material: CanvasMaterial, ctx: CanvasRenderingContext2D, part: { d: string; box: FramePath['box']; round: boolean }, scale: number, color: string,
+  material: CanvasMaterial, ctx: CanvasRenderingContext2D, part: { d: string; box: FramePath['box']; round: boolean }, scale: number, color: string, loose = false,
 ): boolean {
-  return part.round ? paintCapsule(material, ctx, part.box, scale, color) : paintOutline(material, ctx, part.d, part.box, scale, color);
+  return part.round ? paintCapsule(material, ctx, part.box, scale, color, loose) : paintOutline(material, ctx, part.d, part.box, scale, color);
 }

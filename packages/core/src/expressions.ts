@@ -138,13 +138,12 @@ const POSES: Record<AvatarExpression, Make> = {
       gazeX: 0.9, gazeY: -0.6, face: face({ sx: 1.42, sy: 0.74 + 0.1 * ring }), emotes: emotes('phone'),
     };
   },
-  // A band that goes round and round, and eyes that go with it.
+  // Two arrows that go round, and eyes that go with them.
   syncing: (c) => {
     const a = (TAU * c.t) / 1.7;
     return {
       yaw: c.base.yaw + 0.1 * Math.sin(a) * c.live, roll: 4.5, lift: -0.5 - 0.5 * c.wave(1.7, 1),
-      gazeX: 0.9 * Math.cos(a) * c.live, gazeY: 0.55 * Math.sin(a) * c.live, face: face({ sx: 1.05, sy: 0.72 }),
-      ribbons: c.live, sweep: c.live * a, emotes: emotes('sync'),
+      gazeX: 0.9 * Math.cos(a) * c.live, gazeY: 0.55 * Math.sin(a) * c.live, face: face({ sx: 1.05, sy: 0.72 }), emotes: emotes('sync'),
     };
   },
   // Eyes down to dots, chasing each other round.

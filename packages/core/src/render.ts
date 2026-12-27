@@ -21,7 +21,7 @@
  */
 import { accentOf, apart, mix, oklch, parseHex, toHex, toOklch } from './color.ts';
 import type { Rgb } from './color.ts';
-import { bodyScale, markParts, ribbonPieces, ribbonReach, rimOf } from './effects.ts';
+import { bodyScale, markGroups, markParts, ribbonPieces, ribbonReach, rimOf } from './effects.ts';
 import type { Rim } from './effects.ts';
 import type { Box } from './effects.ts';
 import { eyePath, faceOutline, outlinePath, plainLook } from './eyes.ts';
@@ -789,24 +789,29 @@ function emotesOf(p: Prepared, pose: Pose, options: RenderOptions, v: ViewBasis,
   return [...melted, ...resolve(pose.swap ?? pose.emotes).flatMap((piece): PlacedEmote[] => {
     let matrix = pieceMatrix(piece);
     if (shown < 1) matrix = [matrix[0] * shown, matrix[1] * shown, matrix[2] * shown, matrix[3] * shown, matrix[4], matrix[5]];
-    if (Math.abs(matrix[0] * matrix[3] - matrix[1] * matrix[2]) < 1e-4) return [];
-    return [{ d: piece.d, box: emoteBox(piece.d, piece.mixed), front: piece.front, fill: piece.fill, ink: piece.ink, matrix }];
+    const box = emoteBox(piece.d, piece.mixed);
+    // One just growing in or all but gone would be a stray speck.
+    if (Math.max(box.w * Math.hypot(matrix[0], matrix[1]), box.h * Math.hypot(matrix[2], matrix[3])) < SPECK) return [];
+    return [{ d: piece.d, box, front: piece.front, fill: piece.fill, ink: piece.ink, matrix }];
   })];
 }
 
 const TINY = 1e-3;
+/** The smallest prop drawn, viewBox units. */
+const SPECK = 2.4;
 const smoothstep = (x: number) => x * x * (3 - 2 * x);
 const applied = (m: M, x: number, y: number): [number, number] => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 
 /**
- * The body flowing into its marks (and one mark into another): a shape in the body's own color,
+ * The body flowing into its marks: a shape in the body's own color,
  * behind the shrinking body and the growing marks, that joins the two.
  */
 function meltOf(p: Prepared, pose: Pose, options: RenderOptions, v: ViewBasis, root: M, body: number): PlacedEmote[] {
-  if (options.reducedMotion === true || !pose.marks.length || pose.marks.some((m) => m.weight >= 1)) return [];
+  // A mark turning into another moves its own parts.
+  if (options.reducedMotion === true || !pose.marks.length || pose.marks.reduce((sum, m) => sum + m.weight, 0) > 0.9999) return [];
   const pivot = pivotOf(p.vol.bounds);
   const time = Number.isFinite(options.time) ? (options.time as number) : 0;
-  const marks = pose.marks.map(({ mark, weight }) => ({ weight, parts: markParts(p.vol.bounds, [{ mark, weight: 1 }], p.seed, time, false).map((part) => ({ ...part, x: part.x - pivot[0], y: part.y - pivot[1] })) }));
+  const marks = markGroups(p.vol.bounds, pose.marks, p.seed, time, false);
   // It shrinks with the body at first, so the two leave as one shape.
   const k = Math.max(0.62, body);
   const d = meltPath(p.field(), invert(mul(root, mul(about(pivot[0], pivot[1], [k, 0, 0, k, 0, 0]), planeMatrix(v, 0, pivot)))), pivot, marks);
