@@ -64,6 +64,8 @@ interface Prepared {
 }
 
 const cache = new Map<string, Prepared>();
+/** Definitions kept ready: room for a page that shows every starter and gallery avatar live. */
+const MAX_PREPARED = 128;
 
 const f = (n: number) => {
   const r = Math.round(n * 100) / 100;
@@ -161,7 +163,7 @@ function prepareKey(definition: AvatarDefinition, depth: number, key: string): P
     detail: new Map(),
     rims: lazy(() => ribbonRims(body.polys, vol.bounds)),
   };
-  if (cache.size >= 64) {
+  if (cache.size >= MAX_PREPARED) {
     cache.delete(cache.keys().next().value as string);
     geometryHits = new WeakMap();
   }

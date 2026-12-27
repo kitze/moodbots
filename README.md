@@ -12,6 +12,14 @@ Open source, MIT licensed. [Docs](https://dominikscholz.github.io/open-bot-avata
 
 In the [editor](https://dominikscholz.github.io/open-bot-avatar/), describe it under Generate, send the prompt to any chat model or agent, and paste the JSON it returns into Import. The prompt is [system-prompt.md](skills/generate-avatar/references/system-prompt.md); agents with skills can use the [generate-avatar skill](skills/generate-avatar/SKILL.md).
 
+The package ships the gallery too: 67 avatars and a color for each.
+
+```ts
+import { avatarColors, getGalleryAvatar } from "open-bot-avatar/gallery";
+
+mountAvatar(element, { definition: getGalleryAvatar("duck")!, color: avatarColors.duck });
+```
+
 To add one to the gallery, open a pull request with its JSON in [`gallery/`](gallery). [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for pull requests.
 
 ## Definition

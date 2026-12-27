@@ -109,7 +109,7 @@ describe('liveFrame', () => {
   it('does not keep an identity hit after its serialized key is evicted', () => {
     const d = { ...examples[0], name: 'Eviction probe' };
     const old = preparedVolume(d, 0).vol;
-    for (let i = 0; i < 64; i++) preparedVolume({ ...d, name: `Eviction ${i}` }, 0);
+    for (let i = 0; i < 128; i++) preparedVolume({ ...d, name: `Eviction ${i}` }, 0);
     expect(preparedVolume(d, 0).vol).not.toBe(old);
   });
 

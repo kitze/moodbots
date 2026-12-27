@@ -21,6 +21,11 @@
       "types": "./dist/dom/index.d.ts",
       "default": "./dist/dom/index.js"
     },
+    "./gallery": {
+      "open-bot-avatar/source": "./src/gallery.ts",
+      "types": "./dist/gallery.d.ts",
+      "default": "./dist/gallery.js"
+    },
     "./package.json": "./package.json",
     "./materials/fluffy": {
       "open-bot-avatar/source": "./src/dom/materials/fluffy.ts",
