@@ -8,6 +8,8 @@ A JSON spec and renderer for interactive agent avatars.
 
 Open source, MIT licensed. [Docs](https://dominikscholz.github.io/open-bot-avatar/#/docs).
 
+[![Sponsor](https://img.shields.io/github/sponsors/kitze?label=Sponsor&logo=githubsponsors)](https://github.com/sponsors/kitze)
+
 ## Make an avatar
 
 In the [editor](https://dominikscholz.github.io/open-bot-avatar/), describe it under Generate, send the prompt to any chat model or agent, and paste the JSON it returns into Import. The prompt is [system-prompt.md](skills/generate-avatar/references/system-prompt.md); agents with skills can use the [generate-avatar skill](skills/generate-avatar/SKILL.md).
@@ -188,6 +190,10 @@ node packages/core/scripts/avatar-validate.ts --strict my-avatar.json --svg my-a
 ```
 
 Needs Node 22.18+ and pnpm. Before you open a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Credits
+
+Based on [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) by Dominik Scholz and its contributors, who made the format, the engine and the first avatars.
 
 ## License
 
