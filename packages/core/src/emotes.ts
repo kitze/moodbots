@@ -67,6 +67,13 @@ export interface PoseEmote {
   weight: number;
 }
 
+/** Props turning into others: what they were, what they become (either may be turning itself) and how far, 0..1. */
+export interface EmoteSwap {
+  from: readonly PoseEmote[] | EmoteSwap;
+  to: readonly PoseEmote[] | EmoteSwap;
+  t: number;
+}
+
 // ---------------------------------------------------------------------------
 // Outlines, about (0, 0)
 
@@ -510,7 +517,7 @@ const NEAR = 1.5;
 export function emoteParts(
   list: readonly PoseEmote[],
   body: { bounds: Bounds; polys: Point[][]; eyes: EmoteContext['eyes']; seed: number; time: number; still: boolean },
-): EmotePart[] {
+): (EmotePart & { id: string })[] {
   const { bounds: b, polys, still } = body;
   const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
   const time = still ? 0 : body.time + noise(body.seed, 7) * 10;
@@ -527,12 +534,14 @@ export function emoteParts(
     cycle: (period, offset = 0, rest = 0.5) => (still ? frac(rest) : frac(time / period + offset)),
     wave: (period, phase = 0) => (still ? 0 : Math.sin((TAU * time) / period + phase)),
   };
-  return list.flatMap(({ emote: e, weight }) => e.parts(ctx).map((part) => ({ ...part, scale: (part.scale ?? 1) * weight })));
+  return list.flatMap(({ emote: e, weight }) => e.parts(ctx).map((part, i) => ({ ...part, id: `${e.id}-${i}`, scale: (part.scale ?? 1) * weight })));
 }
 
 const boxes = new Map<string, { x: number; y: number; w: number; h: number }>();
 /** The hull of an outline's own points, which holds its curves. */
-export function emoteBox(d: string): { x: number; y: number; w: number; h: number } {
+export function emoteBox(d: string, field?: unknown): { x: number; y: number; w: number; h: number } {
+  // A mixed outline is written ten times the size of its field (see morph.ts).
+  if (field) return { x: -13.2, y: -13.2, w: 26.4, h: 26.4 };
   const hit = boxes.get(d);
   if (hit) return hit;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;

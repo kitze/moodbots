@@ -375,8 +375,10 @@ function paintFrame(
       paintEye(ctx, shape.mark);
       ctx.fillStyle = fill;
     } else if (shape.kind === 'emote') {
-      ctx.fillStyle = shape.ink ? ink : shape.fill;
-      ctx.fill(emotePath(shape.d));
+      // A body in a material shrinks into its mark instead: a flat shape behind it would show through.
+      if (shape.body && finish) continue;
+      ctx.fillStyle = shape.body ? fill : shape.ink ? ink : shape.fill;
+      ctx.fill(shape.body ? new Path2D(shape.d) : emotePath(shape.d));
       ctx.fillStyle = fill;
     } else {
       const g = shape.gradient;

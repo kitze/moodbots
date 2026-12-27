@@ -5,7 +5,7 @@
  */
 import { BANG, DOTS, blendMarks, poseMarks, type PoseMark } from './marks.ts';
 import { blinkAt, noise } from './noise.ts';
-import { blendEmotes, poseEmotes, type PoseEmote } from './emotes.ts';
+import { blendEmotes, poseEmotes, type EmoteSwap, type PoseEmote } from './emotes.ts';
 import { EXPRESSION_DEFINITIONS } from './expressions.ts';
 import type { AvatarCoreState, AvatarExpression, AvatarMood, AvatarMotion, AvatarMotionBlend, AvatarState } from './types.ts';
 
@@ -91,6 +91,8 @@ export interface Pose {
   face?: readonly [EyeShape, EyeShape];
   /** Small props round the body (see emotes.ts), each with its presence, 0..1. In the order of their ids. */
   emotes?: readonly PoseEmote[];
+  /** Set by blendPoses: which props are turning into which, so they flow into each other (see morph.ts). */
+  swap?: EmoteSwap;
 }
 
 /** The shape of a neutral eye: the plain pill. */
@@ -224,6 +226,7 @@ export function blendPoses(a: Pose, b: Pose, t: number): Pose {
     // At either end a plain pose is plain again, so its eyes are drawn as they always were.
     ...((a.face && k < 1) || (b.face && k > 0) ? { face: [eye(0), eye(1)] as const } : {}),
     ...(a.emotes || b.emotes ? { emotes: blendEmotes(a.emotes ?? [], b.emotes ?? [], m) } : {}),
+    ...((a.emotes?.length || b.emotes?.length) ? k <= 0 ? (a.swap && { swap: a.swap }) : k >= 1 ? (b.swap && { swap: b.swap }) : { swap: { from: a.swap ?? a.emotes ?? [], to: b.swap ?? b.emotes ?? [], t: k } } : {}),
     yaw: m(a.yaw, b.yaw), pitch: m(a.pitch, b.pitch), roll: m(a.roll, b.roll), lift: m(a.lift, b.lift),
     sx: m(a.sx, b.sx), sy: m(a.sy, b.sy), gazeX: m(a.gazeX, b.gazeX), gazeY: m(a.gazeY, b.gazeY),
     blink: m(a.blink, b.blink), squintL: m(a.squintL, b.squintL), squintR: m(a.squintR, b.squintR),

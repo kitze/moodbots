@@ -13,7 +13,7 @@ export type { AvatarFrame, EyeMark, FramePath, FrameShape, Matrix, SceneFrame, S
 export { BASE_PITCH, BASE_YAW, DONE_CYCLE_S, DONE_TURN_S, EXPRESSIONS, MOODS, PLAIN_EYE, STATES, blendPoses, computePose, isExpression, isMood, isState, resolveLook, stateDefinition } from './motion.ts';
 export type { AvatarStateDefinition, EyeLook, EyeShape, Pose, PoseInput, StateContext } from './motion.ts';
 export { EMOTES } from './emotes.ts';
-export type { AvatarEmote, EmoteContext, EmotePart, PoseEmote } from './emotes.ts';
+export type { AvatarEmote, EmoteContext, EmotePart, EmoteSwap, PoseEmote } from './emotes.ts';
 export { EXPRESSION_GROUPS } from './expressions.ts';
 export type { AvatarMark, MarkContext, MarkPart, PoseMark } from './marks.ts';
 export { MOOD_MS, moodProgress, settleMood } from './mood.ts';

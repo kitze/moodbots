@@ -35,7 +35,7 @@ avatar.destroy();
 | --- | --- |
 | `definition` | Required avatar definition. Validate imported data first. |
 | `color`, `eyeColor` | Body and eye colors as `#rgb` or `#rrggbb`, or any CSS color such as `var(--brand)`. Defaults: `#ff6a1a`, `#151515`. |
-| `state` | What the bot is doing: `"idle"` (default), `"thinking"`, `"working"`, `"waiting"`, `"blocked"` or `"done"`, or a [state of your own](#custom-states). Changes ease from the current pose. |
+| `state` | What the bot is doing: `"idle"` (default), `"thinking"`, `"working"`, `"waiting"`, `"blocked"` or `"done"`, or a [state of your own](#custom-states). Changes [shape shift](#changes-of-state) from what is on screen. |
 | `mood` | How the bot feels: `"neutral"` (default) or `"happy"`. It shapes the eyes on top of any state, and the eyes morph from one shape to the next. `"idle"` and `"thinking"` are still accepted here and mean those states. |
 | `followPointer` | Follow the mouse, pen or finger on the page. Default: `false`. |
 | `lookAt` | Fixed `{ x, y }` direction, each from -1 to 1 (x right, y down). Overrides the pointer; `null` clears it. |
@@ -81,6 +81,12 @@ avatar.update({ state: "love" });
 `EXPRESSIONS` lists them, `EXPRESSION_GROUPS` lists them by group and `isExpression` tests a name. They draw in every renderer and material. Props reach up to about a quarter of the avatar's size past its box, so leave room round it and do not clip it. Under reduced motion an expression holds one pose with its prop.
 
 A state of your own can use the same parts: `face` shapes each eye (start from `PLAIN_EYE`), `emotes` shows props from `EMOTES` or your own, and `shift` moves the body sideways.
+
+### Changes of state
+
+Every change takes about half a second and starts from exactly what is on screen, also when it interrupts another one. Body and eyes move over, the body flows into the dots of `thinking` or the exclamation mark of `blocked` as one shape, and props turn into each other: a pen becomes a hammer, a cape becomes sparkles. With `fluffy` and `glass` the body shrinks into its mark instead. Under reduced motion a change is immediate.
+
+A renderer of your own needs nothing extra: in a frame these are shapes of kind `emote`, with a new outline each frame. One with `body: true` is part of the body and takes its color.
 
 ### Custom states
 
