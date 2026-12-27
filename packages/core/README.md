@@ -290,7 +290,7 @@ See the [documentation](https://dominikscholz.github.io/open-bot-avatar/#/docs) 
 ## Other exports
 
 - `examples` and `getExample(id)` provide built-in definitions.
-- `gallery`, `getGalleryAvatar(id)` and `avatarColors` (a suggested body color per id, the built-in ones included) come from `open-bot-avatar/gallery`: 67 more definitions, apart so a bundle without them stays small.
+- `gallery`, `getGalleryAvatar(id)` and `avatarColors` (a suggested body color per id, the built-in ones included) come from `open-bot-avatar/gallery`: 116 more definitions, apart so a bundle without them stays small.
 - `renderAvatarScene` and `sceneFrame` provide CSS 3D scene markup and per-frame transforms, at one compositor layer per visible slice; `mountAvatar` uses them with `renderer: "scene"`.
 - `computePose`, `createAnimator` and `pointerGaze` support custom animation hosts.
 
