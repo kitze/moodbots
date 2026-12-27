@@ -23,6 +23,7 @@ const changes: [AvatarState, AvatarState][] = [
   ['idle', 'thinking'], ['thinking', 'working'], ['working', 'done'], ['done', 'blocked'], ['blocked', 'idle'], ['idle', 'love'], ['love', 'furious'],
   ['furious', 'zen'], ['coding', 'thinking'], ['thinking', 'celebrating'], ['sleeping', 'alert'], ['detective', 'cool'], ['heroic', 'rocket'],
   ['rocket', 'blocked'], ['crying', 'laughing'], ['glitching', 'frozen'], ['cooking', 'reading'], ['blocked', 'thinking'],
+  ['celebrating', 'furious'], ['thinking', 'blocked'], ['love', 'thinking'],
 ];
 changes.forEach(([from, to], i) => {
   for (const t of [0.15, 0.4, 0.6, 0.85]) {

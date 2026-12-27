@@ -1,6 +1,6 @@
 # Parity check
 
-Compares the pixels of the native renderers with the web's, over 273 moments: every state twice,
+Compares the pixels of the native renderers with the web's, at some 335 moments: every state twice,
 every avatar at another angle, and changes of state part way.
 
 ```sh

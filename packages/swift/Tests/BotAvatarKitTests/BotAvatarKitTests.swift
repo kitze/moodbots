@@ -219,6 +219,30 @@ final class BotAvatarKitTests: XCTestCase {
         }
     }
 
+    /// Time per frame while one state turns into another, the first time in an engine and later on.
+    func testChangeTiming() throws {
+        try lane.queue.sync {
+            for (from, to) in [(AvatarState.idle, AvatarState.thinking), (.celebrating, .furious)] {
+                let engine = Engine()
+                var runs: [[Double]] = []
+                for _ in 0..<6 {
+                    let id = try engine.configure(id: 0, options(.cat, from))
+                    defer { engine.destroy(id: id) }
+                    for i in 0..<10 { _ = try engine.frame(id: id, now: Double(i) / 60, time: 3 + Double(i) / 60) }
+                    _ = try engine.configure(id: id, options(.cat, to))
+                    runs.append(try (10..<44).map { i in
+                        let start = CFAbsoluteTimeGetCurrent(), frame = try engine.frame(id: id, now: Double(i) / 60, time: 3 + Double(i) / 60)
+                        _ = frame.reuse ? nil : frame.image(covering: frame.bounds, scale: 96.0 / 100 * 3)
+                        return (CFAbsoluteTimeGetCurrent() - start) * 1000
+                    })
+                }
+                let median = { (values: [Double]) in values.sorted()[values.count / 2] }
+                print(String(format: "TIMING %@ to %@ 96pt@3x, engine and drawing: first run median %.2f ms, longest %.2f ms; later median %.2f ms, longest %.2f ms",
+                    from.rawValue, to.rawValue, median(runs[0]), runs[0].max()!, median(runs[1...].flatMap { $0 }), runs[1...].flatMap { $0 }.max()!))
+            }
+        }
+    }
+
     /// Draws the moments of tools/parity into BOT_AVATAR_PARITY, for comparing with the web's.
     func testParityPictures() throws {
         guard let folder = ProcessInfo.processInfo.environment["BOT_AVATAR_PARITY"] else { throw XCTSkip("BOT_AVATAR_PARITY is not set") }
