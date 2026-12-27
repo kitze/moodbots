@@ -1,7 +1,7 @@
 <!-- readme-sync:repo:start -->
 # moodbots
 
-Living avatars for bots and agents: 123 shapes, 64 states and smooth shape shifting\. Web, React Native and Swift\.
+Living avatars for bots and agents: 123 shapes, 64 states, 7 finishes and smooth shape shifting\. Web, React Native and Swift\.
 <!-- readme-sync:repo:end -->
 
 <!-- readme-sync:header:start -->
