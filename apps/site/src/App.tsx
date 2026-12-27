@@ -3,7 +3,7 @@ import { Moodbot } from "./Moodbot";
 import { CONTRIBUTORS, pictureAt } from "./contributorData";
 import { topOthers } from "./contributors";
 import { SponsorPill, Sponsors } from "./Sponsors";
-import { ORIGINAL, REPO, SPONSOR, href, useRoute, type Route } from "./route";
+import { REPO, SPONSOR, href, useRoute, type Route } from "./route";
 import { useStoredState } from "./studio/hooks";
 import { DEFAULT_LOOK, reviveLook } from "./studio/look";
 import { LOGO, LOGO_COLOR } from "./logo";
@@ -81,7 +81,7 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { failed: boo
   }
 }
 
-/** Who made it, the project it is based on, and the faces of the three people who added the most, which lead to everyone. */
+/** Who made it and the faces of contributors, if any. */
 function Credit() {
   const others = topOthers(CONTRIBUTORS, 3);
   return (
@@ -89,10 +89,6 @@ function Credit() {
       <span>by</span>
       <a href="https://x.com/thekitze" target="_blank" rel="noopener">
         @thekitze
-      </a>
-      <span>based on</span>
-      <a href={ORIGINAL} target="_blank" rel="noopener">
-        Open Bot Avatar by @DominikScholz
       </a>
       {others.length > 0 ? (
         <>
