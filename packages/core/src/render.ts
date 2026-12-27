@@ -21,11 +21,12 @@
  */
 import { accentOf, apart, mix, oklch, parseHex, toHex, toOklch } from './color.ts';
 import type { Rgb } from './color.ts';
-import { bodyScale, markParts, ribbonPieces, ribbonReach, rimOf } from './effects.ts';
+import { bodyScale, markGroups, markParts, ribbonPieces, ribbonReach, rimOf } from './effects.ts';
 import type { Rim } from './effects.ts';
 import type { Box } from './effects.ts';
 import { eyePath, faceOutline, outlinePath, plainLook } from './eyes.ts';
-import { emoteBox, emoteParts, type EmotePart } from './emotes.ts';
+import { emoteBox, emoteParts, type EmotePart, type EmoteSwap, type PoseEmote } from './emotes.ts';
+import { bodyField, meltPath, morphProps, pieceMatrix, type BodyField, type PropPiece } from './morph.ts';
 import type { EyeSpot } from './eyes.ts';
 import { computePose, hashString, noise } from './motion.ts';
 import type { EyeLook, EyeShape, Pose } from './motion.ts';
@@ -64,6 +65,8 @@ interface Prepared {
   rims: () => { work: Rim; cage: Rim };
   /** The outline, flattened, for placing emotes just outside it. */
   polys: Point[][];
+  /** The outline as a distance field, for melting into a mark. */
+  field: () => BodyField;
 }
 
 const cache = new Map<string, Prepared>();
@@ -166,6 +169,7 @@ function prepareKey(definition: AvatarDefinition, depth: number, key: string): P
     detail: new Map(),
     rims: lazy(() => ribbonRims(body.polys, vol.bounds)),
     polys: body.polys,
+    field: lazy(() => bodyField(body.polys)),
   };
   if (cache.size >= MAX_PREPARED) {
     cache.delete(cache.keys().next().value as string);
@@ -497,6 +501,8 @@ export type FrameShape =
       front: boolean;
       fill: string;
       ink: boolean;
+      /** Drawn in the body's own color: the body flowing into a mark. Its outline is a new one every frame. */
+      body?: true;
     };
 
 /** One cross-section outline, shared by every shape that draws it. */
@@ -749,11 +755,13 @@ function effectsOf(p: Prepared, pose: Pose, options: RenderOptions, needRibbonPa
   };
 }
 
-interface PlacedEmote { d: string; box: Box; front: boolean; fill: string; ink: boolean; matrix: M; /** On the face, under the body's own motion; otherwise beside the body, which moves without it. */ on: boolean }
+/** `matrix` is in viewBox units, the body's own motion included. */
+interface PlacedEmote { key?: string; d: string; box: Box; front: boolean; fill: string; ink: boolean; body?: boolean; matrix: M }
 
 /** Every piece of a pose's emotes: beside the body in viewBox units, or on the plane of an eye. */
-function emotesOf(p: Prepared, pose: Pose, options: RenderOptions, v: ViewBasis, states: readonly EyeState[], body: number): PlacedEmote[] {
-  if (!pose.emotes?.length || body <= 0) return [];
+function emotesOf(p: Prepared, pose: Pose, options: RenderOptions, v: ViewBasis, states: readonly EyeState[], body: number, root: M): PlacedEmote[] {
+  const melted = meltOf(p, pose, options, v, root, body);
+  if (!pose.emotes?.length) return melted;
   const { color, ink } = colors(options);
   const time = Number.isFinite(options.time) ? (options.time as number) : 0;
   const pivot = pivotOf(p.vol.bounds);
@@ -762,20 +770,52 @@ function emotesOf(p: Prepared, pose: Pose, options: RenderOptions, v: ViewBasis,
     return [c * stretch, s * stretch, -s, c, x, y];
   };
   const eyes = states.map((e) => ({ x: e.x + e.dx, y: e.y + e.dy, w: e.w, h: e.h }));
-  const parts = emoteParts(pose.emotes, { bounds: p.vol.bounds, polys: p.polys, eyes, seed: p.seed, time, still: options.reducedMotion === true });
-  return parts.flatMap((part): PlacedEmote[] => {
-    if (!((part.scale ?? 1) > 0.01)) return [];
-    let matrix = place(part);
+  const piecesOf = (list: readonly PoseEmote[]) => emoteParts(list, { bounds: p.vol.bounds, polys: p.polys, eyes, seed: p.seed, time, still: options.reducedMotion === true }).map((part): PropPiece => {
+    // One too small to see stays in the list, so what it is paired with does not change.
+    let matrix = place({ ...part, scale: Math.max(part.scale ?? 1, TINY) });
     if (part.on !== undefined) {
       const plane = p.vol.eyePlanes[part.on];
-      if (!eyeVisible(v, plane)) return [];
-      matrix = mul(eyeMatrix(v, plane, pivot), matrix);
-      if (body < 1) matrix = mul(about(pivot[0], pivot[1], [body, 0, 0, body, 0, 0]), matrix);
+      const shrunk = body < 1 ? mul(root, about(pivot[0], pivot[1], [body, 0, 0, body, 0, 0])) : root;
+      matrix = eyeVisible(v, plane) ? mul(shrunk, mul(eyeMatrix(v, plane, pivot), matrix)) : [TINY, 0, 0, TINY, ...applied(root, plane.x, plane.y)];
     }
     const isInk = part.fill === 'ink';
     const fill = isInk ? ink : part.fill === 'body' ? color : part.fill === 'accent' ? accentOf(color) : part.fixed ? part.fill : apart(part.fill, color, part.on === undefined ? 0.06 : 0.12);
-    return [{ d: part.d, box: emoteBox(part.d), front: !part.behind, fill, ink: isInk, matrix, on: part.on !== undefined }];
+    return { id: part.id, d: part.d, front: !part.behind, fill, ink: isInk, matrix };
   });
+  const resolve = (props: readonly PoseEmote[] | EmoteSwap): PropPiece[] =>
+    'from' in props ? morphProps(resolve(props.from), resolve(props.to), props.t) : piecesOf(props);
+  // The props go with the body that carries them.
+  const shown = body < 1 ? smoothstep(body) : 1;
+  return [...melted, ...resolve(pose.swap ?? pose.emotes).flatMap((piece): PlacedEmote[] => {
+    let matrix = pieceMatrix(piece);
+    if (shown < 1) matrix = [matrix[0] * shown, matrix[1] * shown, matrix[2] * shown, matrix[3] * shown, matrix[4], matrix[5]];
+    const box = emoteBox(piece.d, piece.mixed);
+    // One just growing in or all but gone would be a stray speck.
+    if (Math.max(box.w * Math.hypot(matrix[0], matrix[1]), box.h * Math.hypot(matrix[2], matrix[3])) < SPECK) return [];
+    return [{ d: piece.d, box, front: piece.front, fill: piece.fill, ink: piece.ink, matrix }];
+  })];
+}
+
+const TINY = 1e-3;
+/** The smallest prop drawn, viewBox units. */
+const SPECK = 2.4;
+const smoothstep = (x: number) => x * x * (3 - 2 * x);
+const applied = (m: M, x: number, y: number): [number, number] => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+
+/**
+ * The body flowing into its marks: a shape in the body's own color,
+ * behind the shrinking body and the growing marks, that joins the two.
+ */
+function meltOf(p: Prepared, pose: Pose, options: RenderOptions, v: ViewBasis, root: M, body: number): PlacedEmote[] {
+  // A mark turning into another moves its own parts.
+  if (options.reducedMotion === true || !pose.marks.length || pose.marks.reduce((sum, m) => sum + m.weight, 0) > 0.9999) return [];
+  const pivot = pivotOf(p.vol.bounds);
+  const time = Number.isFinite(options.time) ? (options.time as number) : 0;
+  const marks = markGroups(p.vol.bounds, pose.marks, p.seed, time, false);
+  // It shrinks with the body at first, so the two leave as one shape.
+  const k = Math.max(0.62, body);
+  const d = meltPath(p.field(), invert(mul(root, mul(about(pivot[0], pivot[1], [k, 0, 0, k, 0, 0]), planeMatrix(v, 0, pivot)))), pivot, marks);
+  return d ? [{ key: 'melt', d, box: { x: -8, y: -8, w: 116, h: 116 }, front: false, fill: colors(options).color, ink: false, body: true, matrix: [1, 0, 0, 1, 0, 0] }] : [];
 }
 
 function flatFrame(definition: AvatarDefinition, options: RenderOptions, size: number | undefined): AvatarFrame {
@@ -844,7 +884,7 @@ function flatFrameFrom(
     items.sort((a, c) => a.depth - c.depth);
   }
 
-  const emotes = emotesOf(p, pose, options, v, states, fx.body);
+  const emotes = emotesOf(p, pose, options, v, states, fx.body, root);
 
   // Ribbons, marks and the emotes beside the body stay put while it moves: their matrices undo the root's motion.
   const fixed = fx.ribbons.length || fx.marks.length || emotes.length ? invert(root) : null;
@@ -868,7 +908,7 @@ function flatFrameFrom(
     shapes[frontAt++] = { kind: 'slice', key: `mark-${i}`, path: id, matrix: mul(fixed as M, mark.matrix) };
   });
   emotes.forEach((e, i) => {
-    shapes[e.front ? frontAt++ : backAt++] = { kind: 'emote', key: `emote-${i}`, d: e.d, box: e.box, matrix: e.on ? e.matrix : mul(fixed as M, e.matrix), front: e.front, fill: e.fill, ink: e.ink };
+    shapes[e.front ? frontAt++ : backAt++] = { kind: 'emote', key: e.key ?? `emote-${i}`, d: e.d, box: e.box, matrix: mul(fixed as M, e.matrix), front: e.front, fill: e.fill, ink: e.ink, ...(e.body ? { body: true } : {}) };
   });
   return {
     name: p.def.name, color, ink, paths: [...paths.values()], root,
@@ -1059,11 +1099,10 @@ export function sceneFrame(definition: AvatarDefinition, options: RenderOptions 
   const kept = sliceDetail(p, stack, options.size);
   const fx = effectsOf(p, pose, options);
   const root = rootMatrix(pose, p.vol.bounds);
-  const emotes = emotesOf(p, pose, options, v, states, fx.body);
+  const emotes = emotesOf(p, pose, options, v, states, fx.body, root);
   const piece = (front: boolean) =>
     fx.ribbons.filter((r) => r.front === front).map((r) => ribbonSvg(r.d, r.gradient)).join('') +
-    // The overlays lie outside the element that moves the body, so what sits on the face takes the motion here.
-    emotes.filter((e) => e.front === front).map((e) => `<path d="${e.d}" transform="${mat(e.on ? mul(root, e.matrix) : e.matrix)}" fill="${e.ink ? `var(--avatar-ink,${e.fill})` : e.fill}"/>`).join('');
+    emotes.filter((e) => e.front === front).map((e) => `<path d="${e.d}" transform="${mat(e.matrix)}" fill="${e.body ? 'currentColor' : e.ink ? `var(--avatar-ink,${e.fill})` : e.fill}"/>`).join('');
   let k = 0;
   return {
     scene: p.id,

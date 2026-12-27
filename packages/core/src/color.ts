@@ -107,10 +107,11 @@ export function oklch(L: number, C: number, h: number): Rgb {
 /** A companion to a body color for its props: near it in hue, light or dark enough to stand beside it on any page. */
 export function accentOf(body: string): string {
   const [l, c, h] = toOklch(parseHex(body) ?? [255, 106, 26]);
-  if (c < 0.04) return toHex(oklch(l > 0.7 ? 0.64 : 0.76, c, h));
+  // Neither so light that it fades on a white page nor so dark that it does on a black one.
+  if (c < 0.04) return toHex(oklch(l > 0.7 ? 0.6 : 0.72, c, h));
   // Darker yellows are browns: a yellow or amber body gets orange props instead.
   if (l > 0.7 && h > 45 && h < 115) return toHex(oklch(0.7, 0.19, h - 24));
-  return toHex(oklch(l > 0.68 ? 0.58 : 0.76, Math.max(0.12, c * 0.85), h));
+  return toHex(oklch(l > 0.68 ? 0.56 : 0.71, Math.max(0.13, c * 0.9), h));
 }
 
 /** A prop's own color, moved lighter or darker when it lies closer to the body's than `by` and would melt into it. */
@@ -120,5 +121,7 @@ export function apart(fill: string, body: string, by: number): string {
   const [l, c, h] = toOklch(a), [bl, bc, bh] = toOklch(b);
   const turn = ((h - bh) * Math.PI) / 180;
   if (Math.hypot(l - bl, c * Math.cos(turn) - bc, c * Math.sin(turn)) > by) return fill;
+  // Gold on a yellow body: lighter stays gold, where darker would be mud.
+  if (h > 60 && h < 115 && c > 0.1) return toHex(oklch(bl > 0.86 ? 0.72 : 0.91, c * 0.85, bl > 0.86 ? h - 24 : h + 12));
   return toHex(oklch(bl > 0.8 ? bl - 0.18 : bl + 0.16, c * 0.8, h));
 }

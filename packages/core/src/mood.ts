@@ -7,7 +7,7 @@ import type { AvatarStateDefinition } from './motion.ts';
 import type { AvatarMood, AvatarMotion, AvatarMotionBlend, AvatarState } from './types.ts';
 
 /** Length of a mood change, ms. */
-export const MOOD_MS = 420;
+export const MOOD_MS = 520;
 
 const smooth = (t: number) => {
   const x = Math.min(1, Math.max(0, t));

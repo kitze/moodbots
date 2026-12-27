@@ -67,6 +67,13 @@ export interface PoseEmote {
   weight: number;
 }
 
+/** Props turning into others: what they were, what they become (either may be turning itself) and how far, 0..1. */
+export interface EmoteSwap {
+  from: readonly PoseEmote[] | EmoteSwap;
+  to: readonly PoseEmote[] | EmoteSwap;
+  t: number;
+}
+
 // ---------------------------------------------------------------------------
 // Outlines, about (0, 0)
 
@@ -242,7 +249,7 @@ export const EMOTES = {
   waves: emote('waves', (c) => [0, 1, 2].map((i) => {
     const [x, y] = c.at(-20, 3.4 + 4 * i);
     // They come in from outside.
-    const on = c.still ? 1 : 0.55 + 0.45 * Math.sin(TAU * c.cycle(1.1, i / 3));
+    const on = c.still ? 1 : 0.86 + 0.18 * Math.sin(TAU * c.cycle(1.1, i / 3));
     return { d: bow(1.9, 5 + 2.4 * i, -38, 38, 5, -5 - 2.4 * i, 0), x, y, turn: -0.35, scale: c.k * on, fill: 'accent' };
   })),
   bubble: prop('bubble', -46, 9, (c) => [
@@ -376,7 +383,9 @@ export const EMOTES = {
     const { minX, maxX, minY, maxY } = c.bounds;
     return drift(c, 18, 2.3, (p, i) => {
       const side = noise(97, i), x = minX - 6 + (maxX - minX + 12) * side;
-      return { d: i % 3 ? box(5.4, 3.4, 0.7) : oval(2.2), x: x + 2.5 * Math.sin(TAU * p + i * 2), y: minY - 12 + (maxY - minY + 10) * p, turn: TAU * p * (i % 2 ? 1 : -1) + i, stretch: i % 3 ? Math.max(0.35, Math.abs(Math.cos(TAU * p * 1.5 + i))) : 1, scale: c.k * pop(p), fill: CONFETTI[i % 6], behind: i % 2 === 0 };
+      return { d: i % 3 ? box(5.4, 3.4, 0.7) : oval(2.2), x: x + 2.5 * Math.sin(TAU * p + i * 2), y: minY - 12 + (maxY - minY + 10) * p, turn: TAU * p * (i % 2 ? 1 : -1) + i, stretch: i % 3 ? Math.max(0.35, Math.abs(Math.cos(TAU * p * 1.5 + i))) : 1, scale: c.k * pop(p), fill: CONFETTI[i % 6],
+        // What falls past the face falls behind it.
+        behind: i % 2 === 0 || Math.abs(side - 0.5) < 0.42 };
     });
   }),
   flag: emote('flag', (c) => {
@@ -510,7 +519,7 @@ const NEAR = 1.5;
 export function emoteParts(
   list: readonly PoseEmote[],
   body: { bounds: Bounds; polys: Point[][]; eyes: EmoteContext['eyes']; seed: number; time: number; still: boolean },
-): EmotePart[] {
+): (EmotePart & { id: string })[] {
   const { bounds: b, polys, still } = body;
   const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
   const time = still ? 0 : body.time + noise(body.seed, 7) * 10;
@@ -527,12 +536,14 @@ export function emoteParts(
     cycle: (period, offset = 0, rest = 0.5) => (still ? frac(rest) : frac(time / period + offset)),
     wave: (period, phase = 0) => (still ? 0 : Math.sin((TAU * time) / period + phase)),
   };
-  return list.flatMap(({ emote: e, weight }) => e.parts(ctx).map((part) => ({ ...part, scale: (part.scale ?? 1) * weight })));
+  return list.flatMap(({ emote: e, weight }) => e.parts(ctx).map((part, i) => ({ ...part, id: `${e.id}-${i}`, scale: (part.scale ?? 1) * weight })));
 }
 
 const boxes = new Map<string, { x: number; y: number; w: number; h: number }>();
 /** The hull of an outline's own points, which holds its curves. */
-export function emoteBox(d: string): { x: number; y: number; w: number; h: number } {
+export function emoteBox(d: string, field?: unknown): { x: number; y: number; w: number; h: number } {
+  // A mixed outline is written ten times the size of its field (see morph.ts).
+  if (field) return { x: -13.2, y: -13.2, w: 26.4, h: 26.4 };
   const hit = boxes.get(d);
   if (hit) return hit;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;

@@ -1,6 +1,7 @@
 import { startTransition, useEffect, useState } from "react";
 
 export const REPO = "https://github.com/DominikScholz/open-bot-avatar";
+export const SPONSOR = "https://github.com/sponsors/kitze";
 
 export type Route = "studio" | "docs" | "contributors";
 
