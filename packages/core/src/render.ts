@@ -19,15 +19,16 @@
  * the marks a thinking or blocked bot turns into. Those stay where they are while the body hops
  * and rolls.
  */
-import { mix, oklch, parseHex, toHex, toOklch } from './color.ts';
+import { accentOf, apart, mix, oklch, parseHex, toHex, toOklch } from './color.ts';
 import type { Rgb } from './color.ts';
 import { bodyScale, markParts, ribbonPieces, ribbonReach, rimOf } from './effects.ts';
 import type { Rim } from './effects.ts';
 import type { Box } from './effects.ts';
-import { eyePath, plainLook } from './eyes.ts';
+import { eyePath, faceOutline, outlinePath, plainLook } from './eyes.ts';
+import { emoteBox, emoteParts, type EmotePart } from './emotes.ts';
 import type { EyeSpot } from './eyes.ts';
 import { computePose, hashString, noise } from './motion.ts';
-import type { EyeLook, Pose } from './motion.ts';
+import type { EyeLook, EyeShape, Pose } from './motion.ts';
 import type { Bounds, Point } from './path.ts';
 import { EYE_H, EYE_W, GAZE_X, GAZE_Y, HAPPY_ARC, analyzeBody, eyeCenters, gazeRange, validateAvatar } from './validate.ts';
 import type { GazeRange } from './validate.ts';
@@ -61,6 +62,8 @@ interface Prepared {
   detail: Map<string, boolean[]>;
   /** Where the ribbons' hoops are centred and how far the body reaches from there (see ribbonRims). */
   rims: () => { work: Rim; cage: Rim };
+  /** The outline, flattened, for placing emotes just outside it. */
+  polys: Point[][];
 }
 
 const cache = new Map<string, Prepared>();
@@ -162,6 +165,7 @@ function prepareKey(definition: AvatarDefinition, depth: number, key: string): P
     ids,
     detail: new Map(),
     rims: lazy(() => ribbonRims(body.polys, vol.bounds)),
+    polys: body.polys,
   };
   if (cache.size >= MAX_PREPARED) {
     cache.delete(cache.keys().next().value as string);
@@ -281,7 +285,7 @@ function rootMatrix(pose: Pose, b: Bounds): M {
   const bx = (b.minX + b.maxX) / 2, by = b.maxY;
   const r = (pose.roll * Math.PI) / 180;
   const rot: M = [Math.cos(r), Math.sin(r), -Math.sin(r), Math.cos(r), 0, 0];
-  return mul(translate(0, pose.lift), about(bx, by, mul(rot, [pose.sx, 0, 0, pose.sy, 0, 0])));
+  return mul(translate(pose.shift ?? 0, pose.lift), about(bx, by, mul(rot, [pose.sx, 0, 0, pose.sy, 0, 0])));
 }
 
 const pivotOf = (b: Bounds): Point => [(b.minX + b.maxX) / 2, (b.minY + b.maxY) / 2];
@@ -370,6 +374,8 @@ interface EyeState {
   open: number;
   shift: number;
   look: EyeLook;
+  /** An expression's own shape, which side it is on (1 = the viewer's left) and how open blinking leaves it. */
+  face: { shape: EyeShape; side: 1 | -1; open: number } | null;
   /** The plain pill or the plain happy arc, drawn as such; null for every other look (a path). */
   plain: 'pill' | 'arc' | null;
 }
@@ -381,17 +387,24 @@ function eyeStates(p: Prepared, pose: Pose): [EyeState, EyeState] {
   const dx = pose.gazeX * (pose.gazeX >= 0 ? r.right : r.left) * GAZE_X * s;
   const dy = pose.gazeY * (pose.gazeY >= 0 ? r.down : r.up) * GAZE_Y * s;
   const centers = eyeCenters(p.def.eyes);
-  const plain = plainLook(pose.eyes);
+  const plain = pose.face ? null : plainLook(pose.eyes);
   return ([0, 1] as const).map((i) => {
     const squint = i === 0 ? pose.squintL : pose.squintR;
     const open = Math.max(h * Math.max(0.09, (1 - pose.blink) * (1 - squint * 0.4)), w * 0.55);
-    return { x: centers[i][0], y: centers[i][1], w, h, dx, dy, open, shift: (h - open) * 0.18, look: pose.eyes, plain };
+    const face = pose.face ? { shape: pose.face[i], side: i === 0 ? 1 as const : -1 as const, open: clamp((1 - pose.blink) * (1 - squint * 0.4), 0, 1) } : null;
+    return { x: centers[i][0], y: centers[i][1], w, h, dx, dy, open, shift: (h - open) * 0.18, look: pose.eyes, face, plain };
   }) as [EyeState, EyeState];
 }
 
 /** Where an eye is drawn: with its gaze offset, or without it where a transform applies the gaze. */
 function eyeSpot(e: EyeState, gaze: boolean): EyeSpot {
   return { x: e.x + (gaze ? e.dx : 0), y: e.y + (gaze ? e.dy : 0), w: e.w, h: e.h, open: e.open, shift: e.shift };
+}
+
+/** The outline of an eye that is neither the plain pill nor the plain arc. */
+function eyeOutlineD(e: EyeState, gaze: boolean): string {
+  const spot = eyeSpot(e, gaze);
+  return e.face ? outlinePath(faceOutline(e.look, e.face.shape, spot, e.face.open, e.face.side)) : eyePath(e.look, spot);
 }
 
 function happyArc(e: EyeState): string {
@@ -402,7 +415,7 @@ function happyArc(e: EyeState): string {
 
 function eyeMark(e: EyeState): EyeMark {
   if (e.plain === 'arc') return { shape: 'arc', d: happyArc(e), strokeWidth: e.w * HAPPY_ARC.stroke };
-  if (e.plain === null) return { shape: 'path', d: eyePath(e.look, eyeSpot(e, true)) };
+  if (e.plain === null) return { shape: 'path', d: eyeOutlineD(e, true) };
   const cx = e.x + e.dx, cy = e.y + e.dy + e.shift;
   return { shape: 'pill', x: cx - e.w / 2, y: cy - e.open / 2, width: e.w, height: e.open, radius: Math.min(e.w, e.open) / 2 };
 }
@@ -470,6 +483,20 @@ export type FrameShape =
        * (x1, y1) to its head (x2, y2), the stops evenly spaced. Every piece of a ribbon shares it.
        */
       gradient: { x1: number; y1: number; x2: number; y2: number; stops: string[] };
+    }
+  | {
+      /**
+       * A piece of a small prop an expression shows (a tear, a note, a letter z): fill `d` in
+       * `fill`, or in the avatar's ink where `ink` is set. A piece not `front` is behind the body.
+       */
+      kind: 'emote';
+      key: string;
+      d: string;
+      box: { x: number; y: number; w: number; h: number };
+      matrix: Matrix;
+      front: boolean;
+      fill: string;
+      ink: boolean;
     };
 
 /** One cross-section outline, shared by every shape that draws it. */
@@ -556,7 +583,7 @@ export function liveTransform(definition: AvatarDefinition, options: RenderOptio
   const { color, ink } = colors(options);
   const v = viewBasis(pose.yaw, pose.pitch);
   const root = rootMatrix(pose, p.vol.bounds);
-  const hasOverlay = pose.ribbons > 0.01 || pose.marks.length > 0;
+  const hasOverlay = pose.ribbons > 0.01 || pose.marks.length > 0 || (pose.emotes?.length ?? 0) > 0;
   const states = eyeStates(p, pose);
   const eyes: SurfaceEye[] = states.map((e) => ({
     mark: eyeMark({ ...e, dx: 0, dy: 0 }),
@@ -722,6 +749,35 @@ function effectsOf(p: Prepared, pose: Pose, options: RenderOptions, needRibbonPa
   };
 }
 
+interface PlacedEmote { d: string; box: Box; front: boolean; fill: string; ink: boolean; matrix: M; /** On the face, under the body's own motion; otherwise beside the body, which moves without it. */ on: boolean }
+
+/** Every piece of a pose's emotes: beside the body in viewBox units, or on the plane of an eye. */
+function emotesOf(p: Prepared, pose: Pose, options: RenderOptions, v: ViewBasis, states: readonly EyeState[], body: number): PlacedEmote[] {
+  if (!pose.emotes?.length || body <= 0) return [];
+  const { color, ink } = colors(options);
+  const time = Number.isFinite(options.time) ? (options.time as number) : 0;
+  const pivot = pivotOf(p.vol.bounds);
+  const place = ({ x, y, turn = 0, scale = 1, stretch = 1 }: EmotePart): M => {
+    const c = Math.cos(turn) * scale, s = Math.sin(turn) * scale;
+    return [c * stretch, s * stretch, -s, c, x, y];
+  };
+  const eyes = states.map((e) => ({ x: e.x + e.dx, y: e.y + e.dy, w: e.w, h: e.h }));
+  const parts = emoteParts(pose.emotes, { bounds: p.vol.bounds, polys: p.polys, eyes, seed: p.seed, time, still: options.reducedMotion === true });
+  return parts.flatMap((part): PlacedEmote[] => {
+    if (!((part.scale ?? 1) > 0.01)) return [];
+    let matrix = place(part);
+    if (part.on !== undefined) {
+      const plane = p.vol.eyePlanes[part.on];
+      if (!eyeVisible(v, plane)) return [];
+      matrix = mul(eyeMatrix(v, plane, pivot), matrix);
+      if (body < 1) matrix = mul(about(pivot[0], pivot[1], [body, 0, 0, body, 0, 0]), matrix);
+    }
+    const isInk = part.fill === 'ink';
+    const fill = isInk ? ink : part.fill === 'body' ? color : part.fill === 'accent' ? accentOf(color) : part.fixed ? part.fill : apart(part.fill, color, part.on === undefined ? 0.06 : 0.12);
+    return [{ d: part.d, box: emoteBox(part.d), front: !part.behind, fill, ink: isInk, matrix, on: part.on !== undefined }];
+  });
+}
+
 function flatFrame(definition: AvatarDefinition, options: RenderOptions, size: number | undefined): AvatarFrame {
   const p = prepare(definition, depthOption(options));
   const { color, ink } = colors(options);
@@ -788,11 +844,14 @@ function flatFrameFrom(
     items.sort((a, c) => a.depth - c.depth);
   }
 
-  // Ribbons and marks stay put while the body moves: their matrices undo the root's motion.
-  const fixed = fx.ribbons.length || fx.marks.length ? invert(root) : null;
+  const emotes = emotesOf(p, pose, options, v, states, fx.body);
+
+  // Ribbons, marks and the emotes beside the body stay put while it moves: their matrices undo the root's motion.
+  const fixed = fx.ribbons.length || fx.marks.length || emotes.length ? invert(root) : null;
   // Fill the final array in paint order: back ribbons, sorted body, front ribbons, marks.
-  const shapes = new Array<FrameShape>(items.length + fx.ribbons.length + fx.marks.length);
+  const shapes = new Array<FrameShape>(items.length + fx.ribbons.length + fx.marks.length + emotes.length);
   let back = 0;
+  for (const e of emotes) if (!e.front) back++;
   for (const r of fx.ribbons) if (!r.front) back++;
   for (let i = 0; i < items.length; i++) shapes[back + i] = items[i].shape;
   let backAt = 0, frontAt = back + items.length;
@@ -807,6 +866,9 @@ function flatFrameFrom(
     const id = taken && taken.d !== mark.d ? `${mark.id}-${hashString(mark.d).toString(36)}` : mark.id;
     if (!paths.has(id)) paths.set(id, { id, d: mark.d, evenOdd: false, box: mark.box, ...(mark.round ? { round: true } : {}) });
     shapes[frontAt++] = { kind: 'slice', key: `mark-${i}`, path: id, matrix: mul(fixed as M, mark.matrix) };
+  });
+  emotes.forEach((e, i) => {
+    shapes[e.front ? frontAt++ : backAt++] = { kind: 'emote', key: `emote-${i}`, d: e.d, box: e.box, matrix: e.on ? e.matrix : mul(fixed as M, e.matrix), front: e.front, fill: e.fill, ink: e.ink };
   });
   return {
     name: p.def.name, color, ink, paths: [...paths.values()], root,
@@ -850,6 +912,7 @@ export function renderAvatarSvg(definition: AvatarDefinition, options: RenderOpt
     .map((s) =>
       s.kind === 'slice' ? `<use href="#${s.path}" transform="${mat(s.matrix)}"/>`
       : s.kind === 'eye' ? `<g transform="${mat(s.matrix)}">${eyeSvg(s.mark, frame.ink)}</g>`
+      : s.kind === 'emote' ? `<path d="${s.d}" transform="${mat(s.matrix)}" fill="${s.fill}"/>`
       : `<g transform="${mat(s.matrix)}">${ribbonSvg(s.d, s.gradient)}</g>`,
     )
     .join('');
@@ -995,11 +1058,16 @@ export function sceneFrame(definition: AvatarDefinition, options: RenderOptions 
   const drawn = sliceCull(v);
   const kept = sliceDetail(p, stack, options.size);
   const fx = effectsOf(p, pose, options);
-  const piece = (front: boolean) => fx.ribbons.filter((r) => r.front === front).map((r) => ribbonSvg(r.d, r.gradient)).join('');
+  const root = rootMatrix(pose, p.vol.bounds);
+  const emotes = emotesOf(p, pose, options, v, states, fx.body);
+  const piece = (front: boolean) =>
+    fx.ribbons.filter((r) => r.front === front).map((r) => ribbonSvg(r.d, r.gradient)).join('') +
+    // The overlays lie outside the element that moves the body, so what sits on the face takes the motion here.
+    emotes.filter((e) => e.front === front).map((e) => `<path d="${e.d}" transform="${mat(e.on ? mul(root, e.matrix) : e.matrix)}" fill="${e.ink ? `var(--avatar-ink,${e.fill})` : e.fill}"/>`).join('');
   let k = 0;
   return {
     scene: p.id,
-    motion: `translate(0,${u(pose.lift)}) rotate(${f(pose.roll)}deg) scale(${r4(pose.sx)},${r4(pose.sy)})`,
+    motion: `translate(${pose.shift ? u(pose.shift) : 0},${u(pose.lift)}) rotate(${f(pose.roll)}deg) scale(${r4(pose.sx)},${r4(pose.sy)})`,
     view: (fx.body < 1 ? `scale(${r4(fx.body)}) ` : '') + `rotateX(${r4(pose.pitch)}rad) rotateY(${r4(pose.yaw)}rad)`,
     body: fx.body,
     back: piece(false),
@@ -1011,7 +1079,7 @@ export function sceneFrame(definition: AvatarDefinition, options: RenderOptions 
       happy: e.plain === 'arc',
       transform: `${eyePlaneCss(p.vol.eyePlanes[i])} translate(${u(e.dx)},${u(e.dy)})`,
       pill: `translateY(${u(e.shift)}) scaleY(${r4(e.open / e.h)})`,
-      d: e.plain === null ? eyePath(e.look, eyeSpot(e, false)) : '',
+      d: e.plain === null ? eyeOutlineD(e, false) : '',
     })),
   };
 }

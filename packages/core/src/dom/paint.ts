@@ -266,6 +266,18 @@ export function mountCanvas(el: HTMLElement, key: string, definition: AvatarDefi
   };
 }
 
+const emotePaths = new Map<string, Path2D>();
+const MAX_EMOTE_PATHS = 256;
+/** Most pieces of an emote keep their outline from frame to frame and only move. */
+function emotePath(d: string): Path2D {
+  let path = emotePaths.get(d);
+  if (!path) {
+    if (emotePaths.size >= MAX_EMOTE_PATHS) emotePaths.clear();
+    emotePaths.set(d, path = new Path2D(d));
+  }
+  return path;
+}
+
 /** The marks of `thinking` and `blocked`, which a frame lists as slices in place of the body. */
 const isMark = (shape: FrameShape) => shape.key.startsWith('mark-');
 
@@ -361,6 +373,10 @@ function paintFrame(
       if (coat) continue;
       ctx.fillStyle = ink;
       paintEye(ctx, shape.mark);
+      ctx.fillStyle = fill;
+    } else if (shape.kind === 'emote') {
+      ctx.fillStyle = shape.ink ? ink : shape.fill;
+      ctx.fill(emotePath(shape.d));
       ctx.fillStyle = fill;
     } else {
       const g = shape.gradient;

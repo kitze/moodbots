@@ -7,7 +7,8 @@ import { DEFAULT_LOOK, PALETTE, defaultColor, readMaterial, type LookState } fro
  *
  *   ?avatar=barbell          a starter, a gallery avatar or one of yours, by id
  *   &color=1f7cf2            a color: hex, with or without #, or a swatch name (blue)
- *   &state=working           idle, thinking, working, waiting, blocked or done
+ *   &state=working           idle, thinking, working, waiting, blocked, done or an
+ *                            expression (coding, love, sleeping and so on)
  *   &mood=happy              neutral or happy; an older link's mood=thinking
  *                            still opens the thinking state
  *   &material=flat           flat, fluffy or glass

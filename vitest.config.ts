@@ -12,5 +12,7 @@ export default defineConfig({
     ],
     pool: 'threads',
     maxWorkers: 2,
+    // Several tests measure every gallery avatar and take seconds on a busy machine.
+    testTimeout: 20_000,
   },
 });

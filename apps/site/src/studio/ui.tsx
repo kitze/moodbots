@@ -195,5 +195,5 @@ export interface Choice<T extends string> {
   value: T;
   label: string;
   /** One line on what it shows. */
-  hint: string;
+  hint?: string;
 }

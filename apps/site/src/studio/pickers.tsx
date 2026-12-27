@@ -4,11 +4,11 @@ import type { MaterialName } from "./look";
  * the preview, the mood as a toggle of eyes in one corner of the preview, the material as a
  * toggle of faces in the other.
  */
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import type { AvatarMood, AvatarState } from "open-bot-avatar";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { EXPRESSION_GROUPS, type AvatarCoreState, type AvatarExpression, type AvatarMood, type AvatarState } from "open-bot-avatar";
 import type { Choice } from "./ui";
 
-export const STATES: Choice<AvatarState>[] = [
+export const STATES: Choice<AvatarCoreState>[] = [
   { value: "idle", label: "Idle", hint: "Calm, looking around" },
   { value: "thinking", label: "Thinking", hint: "Three dots, taking turns" },
   { value: "working", label: "Working", hint: "Busy, with ribbons sweeping round" },
@@ -26,7 +26,8 @@ export const MOODS: Choice<AvatarMood>[] = [
 
 interface RadioGroupProps<T extends string> {
   label: string;
-  value: T;
+  /** The choice that is picked; one that is not among the options leaves the group without one. */
+  value: string;
   options: readonly Choice<T>[];
   onChange: (value: T) => void;
   className: string;
@@ -43,6 +44,7 @@ export function RadioGroup<T extends string>({ label, value, options, onChange, 
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const [hovered, setHovered] = useState<T | null>(null);
   const [focused, setFocused] = useState<T | null>(null);
+  const picked = options.some((o) => o.value === value);
   const onKey = (event: KeyboardEvent, index: number) => {
     const last = options.length - 1;
     const moves: Record<string, number> = {
@@ -78,7 +80,7 @@ export function RadioGroup<T extends string>({ label, value, options, onChange, 
             aria-label={iconOnly ? option.label : undefined}
             aria-description={option.hint}
             data-tip={tips ? option.hint : iconOnly ? option.label : undefined}
-            tabIndex={checked ? 0 : -1}
+            tabIndex={checked || (!picked && index === 0) ? 0 : -1}
             className={checked ? `${itemClassName} is-on` : itemClassName}
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => onKey(event, index)}
@@ -95,8 +97,36 @@ export function RadioGroup<T extends string>({ label, value, options, onChange, 
   );
 }
 
+const named = (ids: readonly AvatarExpression[]): Choice<AvatarExpression>[] => ids.map((id) => ({ value: id, label: id[0].toUpperCase() + id.slice(1) }));
+const EXPRESSIONS = [
+  { label: "Work", options: named(EXPRESSION_GROUPS.work) },
+  { label: "Feelings", options: named(EXPRESSION_GROUPS.feelings) },
+  { label: "Vibes", options: named(EXPRESSION_GROUPS.vibes) },
+];
+
+/** The six states, and under them every expression in a box that scrolls. */
 export function StatePills({ state, onState }: { state: AvatarState; onState: (state: AvatarState) => void }) {
-  return <RadioGroup label="State" value={state} options={STATES} onChange={onState} className="pills pills-states" itemClassName="pill" tips />;
+  // A link can open on an expression further down: bring it into the box. Only the box scrolls.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const pill = box.current?.querySelector<HTMLElement>(".is-on");
+    if (!box.current || !pill) return;
+    const b = box.current.getBoundingClientRect(), p = pill.getBoundingClientRect();
+    if (p.top < b.top || p.bottom > b.bottom) box.current.scrollTop += p.top - b.top - (b.height - p.height) / 2;
+  }, [state]);
+  return (
+    <>
+      <RadioGroup label="State" value={state} options={STATES} onChange={onState} className="pills pills-states" itemClassName="pill" tips />
+      <div className="expressions" ref={box}>
+        {EXPRESSIONS.map((group) => (
+          <div className="expression-group" key={group.label}>
+            <span className="expression-label" aria-hidden="true">{group.label}</span>
+            <RadioGroup label={group.label} value={state} options={group.options} onChange={onState} className="pills" itemClassName="pill" />
+          </div>
+        ))}
+      </div>
+    </>
+  );
 }
 
 /* The mood as a small toggle of eyes, laid over a corner of the preview. */

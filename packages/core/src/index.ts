@@ -1,4 +1,4 @@
-export type { AvatarDefinition, AvatarEyes, AvatarMood, AvatarMotion, AvatarMotionBlend, AvatarState, RenderOptions, ValidationResult } from './types.ts';
+export type { AvatarDefinition, AvatarEyes, AvatarMood, AvatarMotion, AvatarCoreState, AvatarExpression, AvatarMotionBlend, AvatarState, RenderOptions, ValidationResult } from './types.ts';
 export { validateAvatar } from './validate.ts';
 export {
   avatarFrame,
@@ -10,8 +10,11 @@ export {
   DEFAULT_EYE_COLOR,
 } from './render.ts';
 export type { AvatarFrame, EyeMark, FramePath, FrameShape, Matrix, SceneFrame, SurfaceEye } from './render.ts';
-export { BASE_PITCH, BASE_YAW, DONE_CYCLE_S, DONE_TURN_S, MOODS, STATES, blendPoses, computePose, isMood, isState, resolveLook, stateDefinition } from './motion.ts';
-export type { AvatarStateDefinition, EyeLook, Pose, PoseInput, StateContext } from './motion.ts';
+export { BASE_PITCH, BASE_YAW, DONE_CYCLE_S, DONE_TURN_S, EXPRESSIONS, MOODS, PLAIN_EYE, STATES, blendPoses, computePose, isExpression, isMood, isState, resolveLook, stateDefinition } from './motion.ts';
+export type { AvatarStateDefinition, EyeLook, EyeShape, Pose, PoseInput, StateContext } from './motion.ts';
+export { EMOTES } from './emotes.ts';
+export type { AvatarEmote, EmoteContext, EmotePart, PoseEmote } from './emotes.ts';
+export { EXPRESSION_GROUPS } from './expressions.ts';
 export type { AvatarMark, MarkContext, MarkPart, PoseMark } from './marks.ts';
 export { MOOD_MS, moodProgress, settleMood } from './mood.ts';
 export type { MoodState } from './mood.ts';

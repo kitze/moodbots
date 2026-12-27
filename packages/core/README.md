@@ -63,6 +63,25 @@ The six states are the ones an agent moves through. Each is motion on the same a
 
 A mood combines with any state: a bot can be working and happy. A happy bot keeps its arcs while it waits. The marks of `thinking` and `blocked` have no eyes, so a mood shows again when the body returns. Under reduced motion the ribbons are left out, the marks hold still and `done` does not turn.
 
+### Expressions
+
+58 more names for `state`. Each has eyes, a motion and mostly a small prop of its own, and they ease into each other and into the six states:
+
+```ts
+avatar.update({ state: "coding" });
+avatar.update({ state: "love" });
+```
+
+| Group | Names |
+| --- | --- |
+| Work | `coding`, `researching`, `reading`, `writing`, `searching`, `cooking`, `building`, `debugging`, `listening`, `speaking`, `calling`, `syncing`, `loading` |
+| Feelings | `excited`, `pissed`, `angry`, `furious`, `annoyed`, `urgent`, `alert`, `surprised`, `shocked`, `confused`, `skeptical`, `smug`, `proud`, `love`, `blushing`, `sad`, `crying`, `nervous`, `worried`, `relieved` |
+| Vibes | `sleeping`, `sleepy`, `yawning`, `bored`, `zen`, `meditating`, `dancing`, `vibing`, `celebrating`, `cheering`, `laughing`, `giggling`, `wink`, `curious`, `scheming`, `mischievous`, `detective`, `dizzy`, `glitching`, `frozen`, `shy`, `cool`, `heroic`, `rocket`, `sparkle` |
+
+`EXPRESSIONS` lists them, `EXPRESSION_GROUPS` lists them by group and `isExpression` tests a name. They draw in every renderer and material. Props reach up to about a quarter of the avatar's size past its box, so leave room round it and do not clip it. Under reduced motion an expression holds one pose with its prop.
+
+A state of your own can use the same parts: `face` shapes each eye (start from `PLAIN_EYE`), `emotes` shows props from `EMOTES` or your own, and `shift` moves the body sideways.
+
 ### Custom states
 
 The six names are one vocabulary. If your bot has a status they don't cover, pass a definition instead of a name. A definition is an `id` and a `pose` function that returns what differs from the resting pose:
@@ -236,7 +255,7 @@ Both functions accept `RenderOptions`:
 - `reducedMotion` is a boolean, defaulting to `false`. It freezes body motion, blinking and marks and leaves out ribbons; gaze still applies. It does not read system preferences.
 - `motionBlend` lets a custom animation host blend from what was shown before: `{ from, t }`, with `t` from 0 to 1. `from` is `{ state, mood, age?, blend? }`, where `age` is that state's `stateAge` when the change began and `blend` an interrupted transition.
 
-A frame from `avatarFrame` lists three kinds of shapes. Slices are filled in the body color; the parts of a mark (the dots of `thinking`, the exclamation mark of `blocked`, a mark of your own) are slices too. Eyes are a pill, the happy arc, or a filled `path` for every other look (a waiting bot's slits, and the shapes on the way from one look to the next). Ribbon pieces are filled with a linear `gradient` along their ribbon (`fill` is its middle colour): each ribbon is a shade of the body's own color, a step lighter or darker and turned a little warmer or cooler with it, and runs further from the body's lightness towards its head; on a white, gray or black body the ribbons are grays. `front` says whether the piece is drawn in front of the body. The ribbons ride hoops centred on the body that stand just outside its outline, so they pass behind it only off its edge.
+A frame from `avatarFrame` lists four kinds of shapes. Slices are filled in the body color; the parts of a mark (the dots of `thinking`, the exclamation mark of `blocked`, a mark of your own) are slices too. Eyes are a pill, the happy arc, or a filled `path` for every other look (a waiting bot's slits, and the shapes on the way from one look to the next). An `emote` is a piece of an expression's prop, filled with its `fill` (or the avatar's ink where `ink` is set), behind the body unless `front`. Ribbon pieces are filled with a linear `gradient` along their ribbon (`fill` is its middle colour): each ribbon is a shade of the body's own color, a step lighter or darker and turned a little warmer or cooler with it, and runs further from the body's lightness towards its head; on a white, gray or black body the ribbons are grays. `front` says whether the piece is drawn in front of the body. The ribbons ride hoops centred on the body that stand just outside its outline, so they pass behind it only off its edge.
 
 ## Definitions and validation
 

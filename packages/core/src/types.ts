@@ -34,7 +34,23 @@ export interface AvatarDefinition {
  * exclamation mark); `working` sweeps a band of ribbons round the body every few seconds; `done`
  * celebrates: it turns a few times with ribbons flying, rests, and after a while does it again.
  */
-export type AvatarState = 'idle' | 'thinking' | 'working' | 'waiting' | 'blocked' | 'done';
+export type AvatarCoreState = 'idle' | 'thinking' | 'working' | 'waiting' | 'blocked' | 'done';
+
+/** Expressions: states with a face, a motion and often a small prop of their own (see expressions.ts). */
+export type AvatarExpression =
+  // At work
+  | 'coding' | 'researching' | 'reading' | 'writing' | 'searching' | 'cooking' | 'building' | 'debugging'
+  | 'listening' | 'speaking' | 'calling' | 'syncing' | 'loading'
+  // Feelings and reactions
+  | 'excited' | 'pissed' | 'angry' | 'furious' | 'annoyed' | 'urgent' | 'alert' | 'surprised' | 'shocked' | 'confused'
+  | 'skeptical' | 'smug' | 'proud' | 'love' | 'blushing' | 'sad' | 'crying' | 'nervous' | 'worried' | 'relieved'
+  // Vibes
+  | 'sleeping' | 'sleepy' | 'yawning' | 'bored' | 'zen' | 'meditating' | 'dancing' | 'vibing' | 'celebrating' | 'cheering'
+  | 'laughing' | 'giggling' | 'wink' | 'curious' | 'scheming' | 'mischievous' | 'detective' | 'dizzy' | 'glitching' | 'frozen'
+  | 'shy' | 'cool' | 'heroic' | 'rocket' | 'sparkle';
+
+/** Everything `state` takes by name. */
+export type AvatarState = AvatarCoreState | AvatarExpression;
 
 /** How the bot feels. It shapes the eyes on top of any state; in `idle` a happy bot also hops. */
 export type AvatarMood = 'neutral' | 'happy';
@@ -87,7 +103,7 @@ export interface RenderOptions {
    * over the idle pose so following can start and stop without a jump.
    */
   gaze?: { x: number; y: number; weight?: number };
-  /** What the bot is doing (default `idle`): one of the six states by name, or a definition of the host's own. */
+  /** What the bot is doing (default `idle`): a state or an expression by name, or a definition of the host's own. */
   state?: AvatarState | AvatarStateDefinition;
   /** How the bot feels (default `neutral`). */
   mood?: AvatarMood;

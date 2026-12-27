@@ -4,7 +4,7 @@
  * mixing them point by point gives every shape in between, so a change of state or mood morphs
  * the eyes instead of swapping them. The slit lies inside the room validation keeps for the arc.
  */
-import type { EyeLook } from './motion.ts';
+import type { EyeLook, EyeShape } from './motion.ts';
 import type { Point } from './path.ts';
 import { HAPPY_ARC } from './validate.ts';
 
@@ -154,4 +154,98 @@ export function outlinePath(pts: Point[]): string {
 /** The path of one eye for a look that is neither the plain pill nor the plain arc. */
 export function eyePath(look: EyeLook, e: EyeSpot): string {
   return outlinePath(eyeOutline(look, e));
+}
+
+// ---------------------------------------------------------------------------
+// Expressions
+
+/** Points per outline of an expression's eye: enough for a star's tips. */
+const FINE = 72;
+
+/** A closed outline with its corners rounded off, resampled: neighbours averaged a few times. */
+function soft(poly: Point[], passes: number): Point[] {
+  let pts = resample(poly, FINE);
+  for (let k = 0; k < passes; k++) {
+    pts = pts.map(([x, y], i) => {
+      const a = pts[(i + FINE - 1) % FINE], b = pts[(i + 1) % FINE];
+      return [(a[0] + 2 * x + b[0]) / 4, (a[1] + 2 * y + b[1]) / 4];
+    });
+  }
+  return pts;
+}
+
+const spokes = (count: number, outer: number, inner: number, cy = 0): Point[] =>
+  Array.from({ length: 2 * count }, (_, i) => {
+    const a = (Math.PI * i) / count - Math.PI / 2, r = i % 2 ? inner : outer;
+    return [Math.cos(a) * r, cy + Math.sin(a) * r];
+  });
+
+function heart(): Point[] {
+  const pts: Point[] = [];
+  for (let i = 0; i < 60; i++) {
+    const a = (Math.PI * 2 * i) / 60;
+    pts.push([1.04 * Math.sin(a) ** 3, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 15 - 0.08]);
+  }
+  return pts;
+}
+
+const X = 0.3, XO = 0.98;
+/** The shapes a pill can give way to, in eye widths about its centre, clockwise from the top; the nose is at +x. */
+const SHAPES: Record<'chevron' | 'heart' | 'star' | 'cross' | 'block' | 'shade', Point[]> = {
+  chevron: soft([[-0.55, -1.05], [1, -0.18], [1, 0.18], [-0.55, 1.05], [-0.98, 0.62], [0.1, 0], [-0.98, -0.62]], 3),
+  heart: soft(heart(), 1),
+  star: soft(spokes(5, 1.2, 0.56, 0.06), 2),
+  cross: soft([[0, -X * 1.4], [XO - X, -XO], [XO, -XO + X], [X * 1.4, 0], [XO, XO - X], [XO - X, XO], [0, X * 1.4], [X - XO, XO], [-XO, XO - X], [-X * 1.4, 0], [-XO, X - XO], [X - XO, -XO]], 2),
+  block: soft([[0, -0.95], [0.95, -0.95], [0.95, 0.95], [-0.95, 0.95], [-0.95, -0.95]], 1),
+  shade: soft([[0, -0.78], [1.02, -0.78], [1.0, 0.1], [0.62, 0.86], [-0.5, 0.86], [-0.98, 0.3], [-1.02, -0.78]], 3),
+};
+const SHAPE_NAMES = Object.keys(SHAPES) as (keyof typeof SHAPES)[];
+/** Half the room an eye may fill, in eye widths and heights: that of the happy arc and the pill, plus a hair. */
+const ROOM_X = 1.1, ROOM_Y = 0.54;
+
+/**
+ * The outline of one eye of an expression. `open` is what blinking and squinting leave of its
+ * height, 0..1; `side` is 1 for the eye on the viewer's left and -1 for the right one, mirrored.
+ */
+export function faceOutline(look: EyeLook, shape: EyeShape, e: EyeSpot, open: number, side: 1 | -1): Point[] {
+  const { w, h } = e;
+  const spot: EyeSpot = { x: 0, y: 0, w, h, open: h, shift: 0 };
+  const rest = Math.max(0, 1 - look.arc - look.slit - shape.closed - SHAPE_NAMES.reduce((sum, name) => sum + shape[name], 0));
+  const pts: Point[] = Array.from({ length: FINE }, () => [0, 0]);
+  const add = (weight: number, from: () => Point[], unit = 1) => {
+    if (weight > 0) from().forEach(([x, y], i) => { pts[i][0] += x * weight * unit; pts[i][1] += y * weight * unit; });
+  };
+  add(rest, () => resample(pill(0, 0, w * Math.max(0.1, shape.sx), h * Math.max(0.05, shape.sy)), FINE));
+  add(look.arc, () => resample(arc(spot), FINE));
+  add(look.slit, () => resample(slit(spot), FINE).map(([x, y]) => [x * side, y]));
+  // A shut eye: the happy arc upside down, still clockwise from the top.
+  add(shape.closed, () => resample(arc(spot).map(([x, y]): Point => [-x, -y]), FINE).map((_, i, all) => all[(i + FINE / 2) % FINE]));
+  for (const name of SHAPE_NAMES) add(shape[name], () => SHAPES[name], w);
+
+  let top = Infinity, bottom = -Infinity, reach = 1e-6;
+  for (const [x, y] of pts) {
+    if (y < top) top = y;
+    if (y > bottom) bottom = y;
+    if (Math.abs(x) > reach) reach = Math.abs(x);
+  }
+  const tall = bottom - top, thin = Math.min(tall, 0.42 * w);
+  const upper = top + clamp(shape.lid, 0, 1) * tall, lower = bottom - clamp(shape.cheek, 0, 1) * tall * 0.42;
+  const mid = (upper + lower) / 2 + 0.1 * tall;
+  const keep = Math.max(open, tall > 0 ? (0.42 * w) / tall : 1);
+  const size = Math.max(0, shape.size);
+  const turn = shape.turn, cos = Math.cos(turn), sin = Math.sin(turn);
+  const out = pts.map(([px, py]): Point => {
+    let x = px, y = py;
+    // The lids: the outline is pressed onto a sloped line above and an arched one below.
+    const low = lower - clamp(shape.cheek, 0, 1) * tall * 0.16 * (1 - (x / reach) ** 2);
+    y = Math.min(y, low);
+    y = Math.max(y, Math.min(upper + shape.tilt * x, Math.max(low, bottom - thin) - (low < bottom - thin ? thin * 0.5 : 0)));
+    if (keep < 1) y = mid + (y - mid) * keep;
+    x *= size;
+    y *= size;
+    const rx = x * cos - y * sin + shape.dx * w, ry = x * sin + y * cos + shape.dy * h;
+    return [e.x + side * clamp(rx, -ROOM_X * w, ROOM_X * w), e.y + clamp(ry, -ROOM_Y * h, ROOM_Y * h)];
+  });
+  // Mirroring turned the right eye's outline anticlockwise: walk it the other way.
+  return side === 1 ? out : [out[0], ...out.slice(1).reverse()];
 }

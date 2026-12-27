@@ -101,7 +101,7 @@ function Code({ snippet, language }: { snippet: keyof typeof snippets; language:
 const PROPS: [string, string][] = [
   ["definition", "The avatar. Required."],
   ["color, eyeColor", "#rgb, #rrggbb or any CSS color. Default: #ff6a1a and #151515."],
-  ["state", 'What the bot is doing: "idle" (default), "thinking", "working", "waiting", "blocked" or "done", or a state of your own (see Custom states).'],
+  ["state", 'What the bot is doing: "idle" (default), "thinking", "working", "waiting", "blocked" or "done", one of 58 expressions (coding, love, sleeping, dizzy and so on), or a state of your own (see Custom states).'],
   ["mood", 'How it feels: "neutral" (default) or "happy". It shapes the eyes on any state.'],
   ["followPointer", "Look at the mouse or finger. Default: false."],
   ["lookAt", "A fixed look direction, { x, y } from -1 to 1. Wins over the pointer."],

@@ -4,7 +4,10 @@
  * be reproduced exactly (tests, SSR, scrubbing).
  */
 import { BANG, DOTS, blendMarks, poseMarks, type PoseMark } from './marks.ts';
-import type { AvatarMood, AvatarMotion, AvatarMotionBlend, AvatarState } from './types.ts';
+import { blinkAt, noise } from './noise.ts';
+import { blendEmotes, poseEmotes, type PoseEmote } from './emotes.ts';
+import { EXPRESSION_DEFINITIONS } from './expressions.ts';
+import type { AvatarCoreState, AvatarExpression, AvatarMood, AvatarMotion, AvatarMotionBlend, AvatarState } from './types.ts';
 
 /**
  * How the eyes are drawn, as numbers that blend: any two looks mix into a shape in between, so
@@ -15,6 +18,37 @@ export interface EyeLook {
   arc: number;
   /** 0 = the plain pill, 1 = the flat slit of a waiting bot. Never more than `1 - arc`. */
   slit: number;
+}
+
+/**
+ * The shape of one eye beyond the pill, the arc and the slit, for expressions. Every field is a
+ * number that blends. Sideways fields are mirrored between the eyes: positive is toward the nose.
+ * Whatever they say, an eye stays inside the room every avatar keeps for its happy arc.
+ */
+export interface EyeShape {
+  /** The pill's own width and height, as shares of the neutral eye's: 2 and 0.73 make it a circle. */
+  sx: number;
+  sy: number;
+  /** Size of the finished eye. */
+  size: number;
+  /** Offset, in eye widths and eye heights. */
+  dx: number;
+  dy: number;
+  /** Rotation, radians: positive lowers the inner end. */
+  turn: number;
+  /** Upper lid, 0 = open to 1 = shut, and its slope: positive drops the inner end (angry), negative the outer (sad). */
+  lid: number;
+  tilt: number;
+  /** Lower lid pushed up in a curve, 0..1: a smile seen in the eyes. */
+  cheek: number;
+  /** Shares of the shapes the pill gives way to; together with `arc` and `slit` never more than 1. */
+  closed: number;
+  chevron: number;
+  heart: number;
+  star: number;
+  cross: number;
+  block: number;
+  shade: number;
 }
 
 export interface Pose {
@@ -51,14 +85,34 @@ export interface Pose {
    * one, and a pose on the way from one state to another may show two. In the order of their ids.
    */
   marks: readonly PoseMark[];
+  /** Sideways offset, viewBox units (default 0): a shiver, a shake, a step of a dance. */
+  shift?: number;
+  /** The shape of the left and the right eye, as the viewer sees them. Without it the eyes are `eyes` alone. */
+  face?: readonly [EyeShape, EyeShape];
+  /** Small props round the body (see emotes.ts), each with its presence, 0..1. In the order of their ids. */
+  emotes?: readonly PoseEmote[];
 }
 
-/** Every state and mood, in the order hosts list them. */
-export const STATES: readonly AvatarState[] = ['idle', 'thinking', 'working', 'waiting', 'blocked', 'done'];
+/** The shape of a neutral eye: the plain pill. */
+export const PLAIN_EYE: EyeShape = {
+  sx: 1, sy: 1, size: 1, dx: 0, dy: 0, turn: 0, lid: 0, tilt: 0, cheek: 0,
+  closed: 0, chevron: 0, heart: 0, star: 0, cross: 0, block: 0, shade: 0,
+};
+const EYE_FIELDS = Object.keys(PLAIN_EYE) as (keyof EyeShape)[];
+
+/** Every expression, in the order hosts list them. */
+export const EXPRESSIONS = Object.keys(EXPRESSION_DEFINITIONS) as readonly AvatarExpression[];
+
+/** The six states and the moods, in the order hosts list them. */
+export const STATES: readonly AvatarCoreState[] = ['idle', 'thinking', 'working', 'waiting', 'blocked', 'done'];
 export const MOODS: readonly AvatarMood[] = ['neutral', 'happy'];
 
 export function isState(value: unknown): value is AvatarState {
-  return STATES.includes(value as AvatarState);
+  return STATES.includes(value as AvatarCoreState) || isExpression(value);
+}
+
+export function isExpression(value: unknown): value is AvatarExpression {
+  return typeof value === 'string' && Object.hasOwn(EXPRESSION_DEFINITIONS, value);
 }
 
 export function isMood(value: unknown): value is AvatarMood {
@@ -67,7 +121,7 @@ export function isMood(value: unknown): value is AvatarMood {
 
 /**
  * The state and mood to show, from values that may come from anywhere (a stored look, a link):
- * a state is one of the six by name, and anything else is `idle`. `motion` is the single option
+ * a state is one of the six or an expression by name, and anything else is `idle`. `motion` is the single option
  * that came before them: `thinking` is a state, `happy` a mood. An explicit `state` or `mood`
  * wins over it.
  */
@@ -90,6 +144,8 @@ export const LOOK_YAW = 0.32;
 export const LOOK_PITCH = 0.18;
 export const LOOK_EYES = 0.7;
 
+export { blinkAt, noise } from './noise.ts';
+
 const TAU = Math.PI * 2;
 
 export function hashString(s: string): number {
@@ -101,34 +157,9 @@ export function hashString(s: string): number {
   return h >>> 0;
 }
 
-/** Stateless hash noise in [0, 1). */
-export function noise(seed: number, n: number): number {
-  let h = (seed ^ Math.imul(n | 0, 0x9e3779b1)) >>> 0;
-  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
-  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
-  h ^= h >>> 16;
-  return (h >>> 0) / 4294967296;
-}
-
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const smooth = (u: number) => { const x = clamp(u, 0, 1); return x * x * (3 - 2 * x); };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
-
-/** Blink closure 0..1: one blink per ~4.2 s slot at a seeded offset, sometimes a double blink. */
-export function blinkAt(seed: number, t: number): number {
-  const SLOT = 4.2, DUR = 0.19;
-  const slot = Math.floor(t / SLOT);
-  let closure = 0;
-  for (const s of [slot - 1, slot]) {
-    const start = s * SLOT + 0.5 + noise(seed, s * 2) * 2.9;
-    const starts = noise(seed, s * 2 + 1) > 0.8 ? [start, start + 0.34] : [start];
-    for (const b of starts) {
-      const u = (t - b) / DUR;
-      if (u > 0 && u < 1) closure = Math.max(closure, Math.sin(Math.PI * u));
-    }
-  }
-  return closure;
-}
 
 /** Idle eye wander: short holds between quick saccades, centered more often than not. */
 export function wanderAt(seed: number, t: number): [number, number] {
@@ -184,7 +215,15 @@ export function blendPoses(a: Pose, b: Pose, t: number): Pose {
   const sweep = a.ribbons > 0 && b.ribbons > 0 ? m(a.sweep, b.sweep) : a.ribbons > 0 ? a.sweep : b.sweep;
   // Likewise their layout: a celebration fading out keeps its cage.
   const cage = a.ribbons > 0 && b.ribbons > 0 ? m(a.cage, b.cage) : a.ribbons > 0 ? a.cage : b.cage;
+  const eye = (i: 0 | 1): EyeShape => {
+    const x = a.face?.[i] ?? PLAIN_EYE, y = b.face?.[i] ?? PLAIN_EYE;
+    return Object.fromEntries(EYE_FIELDS.map((key) => [key, m(x[key], y[key])])) as unknown as EyeShape;
+  };
   return {
+    ...(a.shift || b.shift ? { shift: m(a.shift ?? 0, b.shift ?? 0) } : {}),
+    // At either end a plain pose is plain again, so its eyes are drawn as they always were.
+    ...((a.face && k < 1) || (b.face && k > 0) ? { face: [eye(0), eye(1)] as const } : {}),
+    ...(a.emotes || b.emotes ? { emotes: blendEmotes(a.emotes ?? [], b.emotes ?? [], m) } : {}),
     yaw: m(a.yaw, b.yaw), pitch: m(a.pitch, b.pitch), roll: m(a.roll, b.roll), lift: m(a.lift, b.lift),
     sx: m(a.sx, b.sx), sy: m(a.sy, b.sy), gazeX: m(a.gazeX, b.gazeX), gazeY: m(a.gazeY, b.gazeY),
     blink: m(a.blink, b.blink), squintL: m(a.squintL, b.squintL), squintR: m(a.squintR, b.squintR),
@@ -344,7 +383,7 @@ function rest({ seed, t, reducedMotion, sway, wave, base }: Omit<StateContext, '
   return pose;
 }
 
-const STATE_DEFINITIONS: Record<AvatarState, AvatarStateDefinition> = {
+const STATE_DEFINITIONS: Record<AvatarCoreState, AvatarStateDefinition> = {
   idle: {
     id: 'idle',
     pose(ctx) {
@@ -488,9 +527,9 @@ export function isStateDefinition(value: unknown): value is AvatarStateDefinitio
   return typeof v === 'object' && v !== null && typeof v.id === 'string' && typeof v.pose === 'function';
 }
 
-/** The definition of a state: one of the six by name, or the host's own as it is. */
+/** The definition of a state: one of the six or an expression by name, or the host's own as it is. */
 export function stateDefinition(state: AvatarState | AvatarStateDefinition): AvatarStateDefinition {
-  return typeof state === 'string' ? STATE_DEFINITIONS[state] : state;
+  return typeof state === 'string' ? (STATE_DEFINITIONS as Partial<Record<string, AvatarStateDefinition>>)[state] ?? EXPRESSION_DEFINITIONS[state as AvatarExpression] : state;
 }
 
 /** What names a state: two states with one id are the same state. */
@@ -521,6 +560,12 @@ function laid(base: Pose, given: Partial<Pose> | undefined): Pose {
   for (const key of POSE_NUMBERS) pose[key] = number(given[key], base[key]);
   pose.eyes = { arc: number(given.eyes?.arc, base.eyes.arc), slit: number(given.eyes?.slit, base.eyes.slit) };
   if (given.marks !== undefined) pose.marks = poseMarks(given.marks);
+  if (number(given.shift, 0)) pose.shift = given.shift;
+  if (Array.isArray(given.face)) {
+    const eye = (i: 0 | 1) => Object.fromEntries(EYE_FIELDS.map((key) => [key, number(given.face?.[i]?.[key], PLAIN_EYE[key])])) as unknown as EyeShape;
+    pose.face = [eye(0), eye(1)];
+  }
+  if (given.emotes !== undefined) pose.emotes = poseEmotes(given.emotes);
   return pose;
 }
 

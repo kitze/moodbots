@@ -41,7 +41,7 @@ function painted(o: RenderOptions, d = examples[0]) {
   frame.shapes.forEach((s, i) => {
     const m = matrices[i];
     const local: number[] = s.kind === 'slice' ? flat(paths.get(s.path) ?? '')
-      : s.kind === 'ribbon' ? [s.box.x, s.box.y, s.box.x + s.box.w, s.box.y + s.box.h]
+      : s.kind === 'ribbon' || s.kind === 'emote' ? [s.box.x, s.box.y, s.box.x + s.box.w, s.box.y + s.box.h]
       : s.mark.shape === 'pill' ? [s.mark.x, s.mark.y, s.mark.x + s.mark.width, s.mark.y + s.mark.height] : [];
     for (let k = 0; k < local.length; k += 2) points.push([m[0] * local[k] + m[2] * local[k + 1] + m[4], m[1] * local[k] + m[3] * local[k + 1] + m[5]]);
   });
