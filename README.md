@@ -180,79 +180,6 @@ Living avatars for bots and agents: **123 shapes**, **64 states**, **7 finishes*
   <a href="https://github.com/kitze/moodbots"><strong>GitHub</strong></a>
 </p>
 
-<!-- kitze-sponsors:start -->
-<h3>Sponsors</h3>
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <a href="https://postiz.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/50b4a915f9c47b5328b97281/b08730d86b240100fd72d42b828923856d14d82d50eb5698b99cf8e2ca125288.webp" width="40" alt="Postiz logo"></a><br>
-      <strong><a href="https://postiz.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">Postiz</a></strong><br>
-      Agentic social scheduler for GIFs!
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://screenshotone.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://screenshotone.com/logo.png" width="40" alt="ScreenshotOne logo"></a><br>
-      <strong><a href="https://screenshotone.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">ScreenshotOne</a></strong><br>
-      The best screenshot API for developers and agents
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://www.ether.fi/ai-connector?ref=kitze%2Fmoodbots&amp;utm_campaign=ai_connector&amp;utm_content=sponsor_slot&amp;utm_medium=sponsorship&amp;utm_source=kitze"><img src="https://media.gifs.so/sponsors/kitze-io/etherfi.png" width="40" alt="ether.fi logo"></a><br>
-      <strong><a href="https://www.ether.fi/ai-connector?ref=kitze%2Fmoodbots&amp;utm_campaign=ai_connector&amp;utm_content=sponsor_slot&amp;utm_medium=sponsorship&amp;utm_source=kitze">ether.fi</a></strong><br>
-      a neobank with a built in ai-connector, build your own frontend to your finance with claude, chatgpt or your LLM of choice! Feedback always welcome!
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <a href="https://openprose.ai?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/openprose.png" width="40" alt="OpenProse logo"></a><br>
-      <strong><a href="https://openprose.ai?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">OpenProse</a></strong><br>
-      Reliable, event-driven multiagent workflows - in Markdown.
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://opentweet.io?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/opentweet.png" width="40" alt="OpenTweet logo"></a><br>
-      <strong><a href="https://opentweet.io?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">OpenTweet</a></strong><br>
-      Agentic X (Twitter) autopilot.
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://appsumo.com/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/appsumo.png" width="40" alt="AppSumo logo"></a><br>
-      <strong><a href="https://appsumo.com/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">AppSumo</a></strong><br>
-      1M+ entrepreneurs use AppSumo to find the best deals on software for their business. One-time payments, lifetime access.
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <a href="https://www.strix.ai/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/strix.png" width="40" alt="Strix logo"></a><br>
-      <strong><a href="https://www.strix.ai/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">Strix</a></strong><br>
-      Hack yourself before the bad guys do. Open source (70k+ stars on Github)
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://file.cafe/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://file.cafe/brand/icon-512.png" width="40" alt="file.cafe logo"></a><br>
-      <strong><a href="https://file.cafe/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">file.cafe</a></strong><br>
-      Free, instant file sharing.
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://linkdr.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/linkdr.png" width="40" alt="LinkDR logo"></a><br>
-      <strong><a href="https://linkdr.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">LinkDR</a></strong><br>
-      Link building that works: real backlinks from hundreds of high-DR sites, done for you or self-serve.
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <a href="https://synteq.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://media.gifs.so/sponsors/kitze-io/synteq.png" width="40" alt="Synteq logo"></a><br>
-      <strong><a href="https://synteq.com?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">Synteq</a></strong><br>
-      The cloud, built for developers.
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://www.canopyapi.co/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io"><img src="https://raw.githubusercontent.com/canopy-api/canopy-api-mcp/main/assets/chatgpt/directory-logo-dark.png" width="40" alt="Canopy API logo"></a><br>
-      <strong><a href="https://www.canopyapi.co/?ref=kitze%2Fmoodbots&amp;utm_medium=sponsor&amp;utm_source=kitze.io">Canopy API</a></strong><br>
-      Give AI agents live Amazon product data: search, prices, offers, deals, and sales estimates through one MCP server.
-    </td>
-    <td width="33%" valign="top">
-      <strong><a href="https://www.kitze.io/sponsors?ref=kitze%2Fmoodbots">Your product here</a></strong><br>
-      Reach developers in every kitze repo.
-    </td>
-  </tr>
-</table>
-<!-- kitze-sponsors:end -->
-
 | | |
 | --- | --- |
 | Web | `pnpm add moodbots`, no dependencies |
@@ -260,6 +187,26 @@ Living avatars for bots and agents: **123 shapes**, **64 states**, **7 finishes*
 | iOS and macOS | [Swift package](packages/swift/README.md) for SwiftUI, UIKit and AppKit |
 
 An avatar is JSON: one SVG path and where the eyes sit ([contract](docs/avatar-contract.md)). One engine works out every frame, so an avatar looks and moves the same on each platform.
+
+## 7 Finishes
+
+<p><img src="assets/finishes.png" width="100%" alt="Moodbots 7 finishes: Flat, Fluffy, Glass, Pixel, Clay, Chrome, and Holo across multiple shapes and expressions"></p>
+
+## Smooth Shape-Shifting
+
+Every state transition morphs smoothly from whatever is on screen: bodies melt into thinking dots and blocked exclamation marks like goo, and floating props morph directly into each other.
+
+<p><img src="assets/morphing.png" width="100%" alt="Frame-by-frame Moodbots shape-shifting: Cat melting into thinking dots and blocked exclamation mark, and Taco morphing props from coding to building to furious to love"></p>
+
+## 64 States & Expressions
+
+6 core agent states (`idle`, `thinking`, `working`, `waiting`, `blocked`, `done`) plus 58 expressions across work, feelings, and vibes. Every state works on every shape.
+
+<p><img src="assets/expressions.png" width="100%" alt="All 64 Moodbots states and expressions rendered across iconic shapes"></p>
+
+## 123 Built-in Shapes
+
+<p><img src="assets/shapes.png" width="100%" alt="All 123 built-in Moodbots shapes in full color"></p>
 
 ## Make an avatar
 
